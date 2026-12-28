@@ -1,0 +1,8 @@
+export interface Line { id: string; who: string; text: string; /** higher plays first */ priority?: number; /** seconds before the same id may repeat */ cooldown?: number; /** drops the line if not spoken within this many seconds */ ttl?: number; /** slot for a future recorded voice file */ audio?: string }
+export interface Spoken extends Line { left: number }
+/** Prioritised radio queue: urgent lines interrupt, stale lines are dropped, repeats respect cooldowns. */
+export class DialogueQueue { current: Spoken | null = null; private q: (Line & { age: number; order: number })[] = []; private last = new Map<string, number>(); private t = 0; private n = 0; private gap = 0;
+  say(l: Line) { const p = this.last.get(l.id); if (p !== undefined && this.t - p < (l.cooldown ?? 8)) return false; if (this.q.some((x) => x.id === l.id) || this.current?.id === l.id) return false; this.q.push({ ...l, age: 0, order: this.n++ }); if (this.current && (l.priority ?? 1) >= 5 && (l.priority ?? 1) > (this.current.priority ?? 1)) { this.current = null; this.gap = 0; } return true; }
+  clear() { this.q = []; this.current = null; } get pending() { return this.q.length; }
+  /** Returns a line when it starts being spoken. */
+  update(dt: number): Spoken | null { this.t += dt; for (const x of this.q) x.age += dt; this.q = this.q.filter((x) => x.age <= (x.ttl ?? 12)); if (this.current) { this.current.left -= dt; if (this.current.left > 0) return null; this.current = null; this.gap = 0.35; } this.gap -= dt; if (this.gap > 0 || !this.q.length) return null; this.q.sort((a, b) => (b.priority ?? 1) - (a.priority ?? 1) || a.order - b.order); const l = this.q.shift()!; this.last.set(l.id, this.t); this.current = { ...l, left: 1.3 + l.text.length * 0.052 }; return this.current; } }

@@ -1,0 +1,10 @@
+import * as T from 'three'; import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
+const L = new GLTFLoader(), TL = new T.TextureLoader(); const cache = new Map<string, Promise<unknown>>(); export const progress = { done: 0, total: 0, onChange: () => {} };
+function once<V>(k: string, f: () => Promise<V>): Promise<V> { let p = cache.get(k) as Promise<V> | undefined; if (!p) { progress.total++; p = f().then((v) => { progress.done++; progress.onChange(); return v; }); cache.set(k, p); } return p; }
+export const gltf = (p: string) => once<GLTF>(p, () => L.loadAsync('/assets/' + p));
+export const tex = (n: string, srgb = false, rx = 1, ry = rx) => once(`${n}|${rx}|${ry}`, async () => { const t = await TL.loadAsync(`/assets/tex/${n}.webp`); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; });
+export const hdri = () => once('hdri', () => new HDRLoader().loadAsync('/assets/hdri/rainforest_trail.hdr'));
+export async function pbr(n: string, o: T.MeshStandardMaterialParameters = {}, r = 1) { const [map, normalMap, arm] = await Promise.all([tex(n + '_diff', true, r), tex(n + '_nor', false, r), tex(n + '_arm', false, r)]); return new T.MeshStandardMaterial({ map, normalMap, roughnessMap: arm, metalnessMap: arm, roughness: 1, metalness: 1, ...o }); }
+export interface Part { geo: T.BufferGeometry; mat: T.MeshStandardMaterial }
+/** Reads `v{n}_lod{l}` meshes from an optimised model: result[variant][lod] = parts. */
+export async function variants(id: string): Promise<Part[][][]> { const g = await gltf(`models/${id}.glb`); const out: Part[][][] = []; g.scene.traverse((o) => { if (!(o instanceof T.Mesh)) return; const n = [o.name, o.parent?.name ?? ''].map((s) => s.match(/v(\d+)_lod(\d+)/)).find(Boolean); if (!n) return; const [v, l] = [+n[1], +n[2]]; ((out[v] ??= [])[l] ??= []).push({ geo: o.geometry, mat: o.material as T.MeshStandardMaterial }); }); return out; }

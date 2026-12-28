@@ -1,0 +1,20 @@
+import { fbm, lerp, smooth, clamp } from '../core/math';
+import { CAMP, CAMP_H, CAMP_R, HALF, LZ, OVERLOOK, RUINS, SPAWN, WORLD, dist2, pathDist, streamZ } from './layout';
+/** Analytic terrain height; everything else samples the baked grid below so visuals, physics and AI agree. */
+export function rawHeight(x: number, z: number) {
+  const low = (fbm(x * 0.011 + 40, z * 0.011 + 12, 3) - 0.5) * 13 + 3.0; const od = dist2(x, z, OVERLOOK);
+  let h = low + (fbm(x * 0.055 + 3, z * 0.055 + 8, 3) - 0.5) * 3.4 + 5.2 * Math.exp(-(od * od) / 340);
+  const base = low + 5.2 * Math.exp(-(od * od) / 340); const pd = pathDist(x, z);
+  h = lerp(h, base - 0.15, smooth(6.5, 1.2, pd) * 0.85);
+  h = lerp(h, CAMP_H, smooth(CAMP_R + 17, CAMP_R - 2, dist2(x, z, CAMP)));
+  h = lerp(h, 3.0, smooth(20, 9, dist2(x, z, LZ))); h = lerp(h, base, smooth(12, 5, dist2(x, z, SPAWN)) * 0.8); h = lerp(h, 2.6, smooth(13, 6, dist2(x, z, RUINS)));
+  const sd = Math.abs(z - streamZ(x)); h = lerp(h, -2.15 + fbm(x * 0.3, z * 0.3, 2) * 0.5, smooth(9.5, 2.2, sd));
+  h += (fbm(x * 0.35, z * 0.35, 2) - 0.5) * 0.28 * smooth(0.6, 3, pd);
+  return h + smooth(112, 148, Math.max(Math.abs(x), Math.abs(z))) * 17;
+}
+export const GRID = WORLD + 1; const H = new Float32Array(GRID * GRID); let ready = false;
+export function heights() { if (!ready) { for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) H[j * GRID + i] = rawHeight(i - HALF, j - HALF); ready = true; } return H; }
+export function groundY(x: number, z: number) { const g = heights(); const u = clamp(x + HALF, 0, WORLD - 0.001), v = clamp(z + HALF, 0, WORLD - 0.001); const i = u | 0, j = v | 0, a = u - i, b = v - j; const k = j * GRID + i;
+  // Matches the triangle split used by the render mesh and the Rapier heightfield.
+  const h00 = g[k], h10 = g[k + 1], h01 = g[k + GRID], h11 = g[k + GRID + 1]; return a + b <= 1 ? h00 + (h10 - h00) * a + (h01 - h00) * b : h11 + (h01 - h11) * (1 - a) + (h10 - h11) * (1 - b); }
+export function slopeAt(x: number, z: number) { return Math.hypot(groundY(x + 0.7, z) - groundY(x - 0.7, z), groundY(x, z + 0.7) - groundY(x, z - 0.7)) / 1.4; }

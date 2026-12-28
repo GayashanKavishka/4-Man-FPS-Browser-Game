@@ -1,0 +1,2 @@
+// helper: node scripts/edit.mjs file <<< JSON [[old,new],...] ; fails loudly when text is missing
+import fs from 'node:fs'; const f = process.argv[2]; let s = fs.readFileSync(f, 'utf8'); for (const [a, b] of eval(fs.readFileSync(0, 'utf8'))) { if (!s.includes(a)) { console.log('MISSING in', f, ':', a.slice(0, 80)); process.exitCode = 1; continue; } s = s.replace(a, () => b); } fs.writeFileSync(f, s);

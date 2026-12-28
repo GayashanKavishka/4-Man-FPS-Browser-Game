@@ -1,0 +1,15 @@
+// Renders CC0 Poly Haven leaves into dense branch cards (albedo+alpha, normal). Driven by scripts/assets/bake-cards.mjs.
+import * as T from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { rng } from '../src/core/math';
+const N = 1024, r = new T.WebGLRenderer(); const L = new GLTFLoader();
+const [pa, sh] = await Promise.all(['pachira_aquatica_01', 'shrub_02'].map((n) => L.loadAsync(`/assets/models/${n}.glb`)));
+const cam = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20); cam.position.z = 8;
+function capture(build: (s: T.Scene) => void) { const s = new T.Scene(); build(s); const out: string[] = [];
+  for (const pass of ['a', 'n']) { s.traverse((o) => { if (!(o instanceof T.Mesh)) return; const src = (o.userData.src ??= o.material) as T.MeshStandardMaterial;
+      o.material = pass === 'a' ? new T.MeshBasicMaterial({ map: src.map, alphaTest: 0.5, side: 2, color: o.userData.c }) : new T.MeshNormalMaterial({ side: 2, normalMap: src.normalMap }); if (pass === 'n') { const m = o.material as T.MeshNormalMaterial; m.onBeforeCompile = (p) => { p.uniforms.am = { value: src.map }; p.vertexShader = p.vertexShader.replace('void main() {', 'varying vec2 vU; void main() { vU=uv;'); p.fragmentShader = p.fragmentShader.replace('void main() {', 'uniform sampler2D am; varying vec2 vU; void main() { if(texture2D(am,vU).a<.5) discard;'); }; } });
+    const t = new T.WebGLRenderTarget(N, N, { samples: 4, colorSpace: pass === 'a' ? T.SRGBColorSpace : T.NoColorSpace }); r.setRenderTarget(t); r.setClearColor(pass === 'a' ? '#000' : '#000', 0); r.clear(); r.render(s, cam);
+    const b = new Uint8Array(N * N * 4); r.readRenderTargetPixels(t, 0, 0, N, N, b); let o = ''; for (let i = 0; i < b.length; i += 32768) o += String.fromCharCode(...b.subarray(i, i + 32768)); out.push(btoa(o)); } return out; }
+const find = (g: any, re: RegExp) => { const a: T.Object3D[] = []; g.scene.traverse((o: T.Object3D) => { if (re.test(o.name) && o.parent === g.scene) a.push(o); }); return a; };
+function spray(seed: number, g: any, count: number, sc: number) { return (s: T.Scene) => { const R = rng(seed); const src = find(g, /lod0$/);
+  for (let i = 0; i < count; i++) { const o = src[(R() * src.length) | 0].clone(true); const bb = new T.Box3().setFromObject(o), c = bb.getCenter(new T.Vector3()), sz = bb.getSize(new T.Vector3()).length(); o.traverse((m) => { if (m instanceof T.Mesh && /bark/.test((m.material as T.Material).name)) m.visible = false; }); const h = new T.Group(); o.position.sub(c); h.add(o);
+    const rad = Math.sqrt(R()) * 0.6, a = R() * 6.283; h.position.set(Math.cos(a) * rad, Math.sin(a) * rad, (R() - 0.5) * 2); h.rotation.set(R() * 2.2 - 0.5, R() * 6.28, (R() - 0.5) * 1.6); h.scale.setScalar(sc * (0.8 + R() * 0.5) / sz); const v = 0.55 + 0.45 * (h.position.z + 1) / 2; o.traverse((m) => { if (m instanceof T.Mesh) { m.userData.c = new T.Color(v, v, v); } }); s.add(h); } }; }
+(window as any).cards = { canopyA: capture(spray(3, pa, 46, 1.25)), canopyB: capture(spray(29, pa, 24, 1.2)) }; (window as any).ready = true;

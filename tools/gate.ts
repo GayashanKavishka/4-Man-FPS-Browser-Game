@@ -1,0 +1,12 @@
+import * as T from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'; import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'; import { buildRifle } from '../src/weapons/carbine';
+const q = new URLSearchParams(location.search), view = q.get('v') ?? 'clips';
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = T.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.append(r.domElement);
+const s = new T.Scene(); const env = await new HDRLoader().loadAsync('/assets/hdri/rainforest_trail.hdr'); env.mapping = T.EquirectangularReflectionMapping; s.environment = env; s.background = new T.Color('#6d7568'); const sun = new T.DirectionalLight('#fff0d8', 3); sun.position.set(3, 6, 4); sun.castShadow = true; s.add(sun);
+const cam = new T.PerspectiveCamera(35, innerWidth / innerHeight, 0.01, 100); const L = new GLTFLoader();
+if (view === 'rifle') { (['carbine', 'marksman', 'support', 'enemy'] as const).forEach((k, i) => { const g = buildRifle(k, k === 'carbine').root; g.rotation.y = -Math.PI / 2; g.position.set(i % 2 ? 0.45 : -0.55, i < 2 ? 0.17 : -0.2, 0); s.add(g); }); cam.position.set(0, 0.05, 1.7); }
+else if (view === 'rifle1') { const g = buildRifle('carbine', true).root; s.add(g); cam.position.set(-0.35, 0.28, 0.42); cam.lookAt(0, 0.03, -0.12); }
+else { const g = await L.loadAsync('/assets/chars/soldier.glb'); const names = view === 'close' ? ['aimIdle', 'idle', 'crouchIdle'] : ['tpose', 'idle', 'walk', 'jog', 'sprint', 'aimIdle', 'crouchIdle', 'crouchWalk', 'hit', 'kneel', 'death'];
+  s.add(new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: '#4c4a3c' })));
+  names.forEach((n, i) => { const o = clone(g.scene); o.traverse((m) => { if (m instanceof T.SkinnedMesh) { m.visible = m.name.endsWith(q.get('lod') ?? '0'); m.castShadow = true; m.frustumCulled = false; } }); o.position.x = (i - (names.length - 1) / 2) * (view === 'close' ? 0.95 : 1.15); const mx = new T.AnimationMixer(o); const c = g.animations.find((a) => a.name === n)!; mx.clipAction(c).play(); mx.setTime(n === 'death' ? c.duration * 0.98 : c.duration * 0.3); s.add(o); });
+  cam.position.set(0, 1.3, view === 'close' ? 3.6 : 11.5); cam.lookAt(0, view === 'close' ? 1.05 : 0.9, 0); }
+r.render(s, cam); await new Promise((f) => setTimeout(f, 300)); r.render(s, cam); (window as any).ready = true;
