@@ -1,5 +1,5 @@
 import * as T from 'three'; import { variants, tex, pbr, type Part } from '../core/assets'; import { rng, fbm, smooth, lerp } from '../core/math'; import { banana, grassClump, jungleTree, leafTexture, palm, type PlantGeo } from './trees'; import { foliage } from './shaders';
-import { CAMP, CAMP_R, HALF, HUT, LZ, OVERLOOK, RUINS, SPAWN, WATER_Y, WORLD, dist2, pathDist, segDist, streamZ, type V2 } from './layout'; import { groundY, slopeAt } from './terrainHeight'; import { addBox, addCyl } from './solids';
+import { CAMP, CAMP_R, HALF, HUT, LZ, LZ_COVER, OVERLOOK, RUINS, SPAWN, WATER_Y, WORLD, dist2, pathDist, segDist, streamZ, type V2 } from './layout'; import { groundY, slopeAt } from './terrainHeight'; import { addBox, addCyl } from './solids';
 const CELL = 15, NC = Math.ceil(WORLD / CELL);
 interface Kind { lods: Part[][]; dists: number[]; shadow: number; cells: Float32Array[]; meshes: T.InstancedMesh[][]; near: number[]; tmp: number[][] }
 const VIEW: V2[] = [OVERLOOK, [12, -60], HUT];
@@ -41,6 +41,8 @@ export class Vegetation {
     grid(24, 0.6, (x, z) => { if (open(x, z) < 3.4) return; const s = 1 + R() * 1.5, y = groundY(x, z); this.put(pick(kB), x, y - 0.12, z, s, R() * 6.28, R() * 0.15); addBox(x, y + 0.4 * s, z, 0.55 * s, 0.5 * s, 0.7 * s, 0, 'stone', true); });
     const logAt = (x: number, z: number, s: number, yaw: number) => { const y = groundY(x, z); this.put(kL[0], x, y + 0.02, z, s, yaw); addBox(x, y + 0.14 * s, z, 1.45 * s, 0.13 * s, 0.13 * s, yaw, 'wood', s > 2.2, s > 1.6); }; grid(26, 0.6, (x, z) => { if (open(x, z) > 4.2 && inStream(x, z) > 4) logAt(x, z, 1.2 + R() * 1.5, R() * 6.28); });
     logAt(18.6, -42.6, 2.4, 0.35); logAt(28.2, -42.2, 2.1, -0.5); logAt(22, -21, 2.3, 0.9); for (const [x, z, s] of [[14.6, -39.4, 1.25], [31.8, -39.5, 1.1], [23.4, -44.4, 0.7]]) rock(x, z, s);
+    // Stacked trunks around the landing ground: cover for holding it until the helicopter comes.
+    for (const [x, z] of LZ_COVER) { const dx = x - LZ[0], dz = z - LZ[1], l = Math.hypot(dx, dz), yaw = Math.atan2(-dx, -dz), y = groundY(x, z); for (const [o, h, s, q] of [[0.27, 0.02, 2, 0], [-0.27, 0.02, 1.9, 3.14], [0, 0.46, 1.95, 0.05]]) this.put(kL[0], x + (dx / l) * o, y + h, z + (dz / l) * o, s, yaw + q); addBox(x, y + 0.48, z, 2.7, 0.5, 0.48, yaw, 'wood', true); }
     for (const k of this.kinds) { let n = 0; k.cells = k.tmp.map((c) => { n += c.length / 16; return new Float32Array(c); }); k.tmp = []; const cap = k.lods.map((_, l) => Math.max(1, l === 0 ? Math.min(n, 2600) : Math.min(n, 9000)));
       k.meshes = k.lods.map((parts, l) => { const buf = new T.InstancedBufferAttribute(new Float32Array(cap[l] * 16), 16); buf.setUsage(T.DynamicDrawUsage); return parts.map((p) => { const im = new T.InstancedMesh(p.geo, p.mat, 0); im.instanceMatrix = buf; im.frustumCulled = false; im.castShadow = !!k.shadow; im.receiveShadow = true; im.matrixAutoUpdate = false; let full = 0; im.onBeforeShadow = () => { full = im.count; im.count = k.near[l] ?? full; }; im.onAfterShadow = () => { im.count = full; }; this.group.add(im); return im; }); }); }
   }

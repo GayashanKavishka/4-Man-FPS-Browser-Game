@@ -24,6 +24,7 @@ await Promise.all([
 ]);
 add('soldier', 'soldier-rigged.glb', 'https://grab3d.com/dl/soldier-rigged/soldier-rigged.glb');
 add('soldier', 'LICENSE.txt', 'https://grab3d.com/dl/soldier/LICENSE.txt');
+add('militant', 'man-rigged.glb', 'https://grab3d.com/dl/man-rigged/man-rigged.glb');
 add('ual', 'ual.zip', 'https://opengameart.org/sites/default/files/universal_animation_librarystandard.zip');
 let ok = 0, bad = 0, bytes = 0;
 const worker = async () => {

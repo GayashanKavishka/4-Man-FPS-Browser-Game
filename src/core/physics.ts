@@ -7,6 +7,8 @@ export class Physics { world!: RAPIER.World; private surf = new Map<number, Soli
     for (const s of solids) { const d = s.r !== undefined ? RAPIER.ColliderDesc.cylinder(s.hy, s.r) : RAPIER.ColliderDesc.cuboid(s.hx, s.hy, s.hz); d.setTranslation(s.x, s.y, s.z).setRotation({ x: 0, y: Math.sin(s.yaw / 2), z: 0, w: Math.cos(s.yaw / 2) }); this.surf.set(w.createCollider(d).handle, s.surface); }
     this.body = w.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased()); this.capsule = w.createCollider(RAPIER.ColliderDesc.capsule(this.half, Physics.R), this.body);
     const c = (this.ctl = w.createCharacterController(0.03)); c.enableAutostep(0.42, 0.18, false); c.enableSnapToGround(0.35); c.setMaxSlopeClimbAngle(0.95); c.setMinSlopeSlideAngle(1.05); c.setSlideEnabled(true); this.ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: 1 }); w.step(); }
+  /** Adds shapes for something that comes and goes; call the result to remove them. */
+  temp(b: Solid[]) { const w = this.world, cs = b.map((s) => { const c = w.createCollider(RAPIER.ColliderDesc.cuboid(s.hx, s.hy, s.hz).setTranslation(s.x, s.y, s.z)); this.surf.set(c.handle, s.surface); return c; }); w.step(); return () => { for (const c of cs) { this.surf.delete(c.handle); w.removeCollider(c, false); } w.step(); }; }
   /** Feet position. Clears interpolation so checkpoints and spawns are immediate. */
   place(p: V) { this.body.setTranslation({ x: p.x, y: p.y + this.half + Physics.R + 0.03, z: p.z }, true); this.world.propagateModifiedBodyPositionsToColliders(); this.world.step(); }
   /** Resizes the capsule; refuses to stand under low cover. */

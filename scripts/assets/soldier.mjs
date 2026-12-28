@@ -11,7 +11,9 @@ const tree = (doc) => { const by = new Map(), map = new Map(); const mk = (n) =>
   const root = new T.Object3D(); doc.getRoot().listScenes()[0].listChildren().forEach((n) => root.add(mk(n))); root.updateMatrixWorld(true); return { root, by, map }; };
 const wq = (o) => o.getWorldQuaternion(new T.Quaternion()), wp = (o) => o.getWorldPosition(new T.Vector3());
 
-const doc = await io.read('.asset-cache/soldier/soldier-rigged.glb'); const R = doc.getRoot();
+// node soldier.mjs [soldier|militant] : both are Grab3D characters sharing one skeleton layout.
+const NAME = process.argv[2] ?? 'soldier', SRC = { soldier: '.asset-cache/soldier/soldier-rigged.glb', militant: '.asset-cache/militant/man-rigged.glb' }[NAME]; if (!SRC) throw new Error('unknown character ' + NAME);
+const doc = await io.read(SRC); const R = doc.getRoot();
 const dir = (await readdir('.asset-cache/ual/x'))[0]; const srcDoc = await io.read(`.asset-cache/ual/x/${dir}/Godot/AnimationLibrary_Godot_Standard.glb`);
 R.listAnimations().forEach((a) => a.dispose());
 const nodeBy = new Map(R.listNodes().map((n) => [n.getName(), n]));
@@ -54,8 +56,18 @@ for (const a of srcDoc.getRoot().listAnimations()) {
 }
 await doc.transform(weld());
 const mn = R.listNodes().find((n) => n.getMesh()), prim = mn.getMesh().listPrimitives()[0];
-[26000, 8000, 2400].forEach((c, l) => { const q = simplifyPrim(doc, prim, c); console.log('lod', l, tris(q)); mn.getParentNode() ? mn.getParentNode().addChild(mk(q, l)) : R.listScenes()[0].addChild(mk(q, l)); });
+// The militant wears a mask: pull the bulky hair in to a head-sized shape so the mask can fit closely over it.
+if (NAME === 'militant') { const P = prim.getAttribute('POSITION'), v = [], C = [0, 1.69, -0.012], E = [0.083, 0.112, 0.1]; for (let i = 0; i < P.getCount(); i++) { P.getElement(i, v); if (v[1] < 1.6 || Math.abs(v[0]) > 0.16) continue; const q = v.map((x, k) => (x - C[k]) / E[k]), l = Math.hypot(...q); if (l > 1) P.setElement(i, v.map((x, k) => C[k] + (E[k] * q[k]) / l)); } }
+const [COUNTS, UVW] = NAME === 'militant' ? [[42000, 12000, 3400], +(process.env.UVW ?? 6)] : [[26000, 8000, 2400], 0.6]; // the militant's texture is cut into many small islands
+const far = NAME === 'militant' ? await vertexColoured(prim) : null; // its many small texture islands cannot survive heavy simplification
+COUNTS.forEach((c, l) => { const q = far && l ? simplifyPrim(doc, far, c) : simplifyPrim(doc, prim, c, 1, UVW); console.log('lod', l, tris(q)); mn.getParentNode() ? mn.getParentNode().addChild(mk(q, l)) : R.listScenes()[0].addChild(mk(q, l)); }); far?.dispose();
+/** Copy of a primitive with the colour texture baked into vertex colours and vertices merged by position. */
+async function vertexColoured(p) { const m = p.getMaterial(), { data, info } = await sharp(m.getBaseColorTexture().getImage()).removeAlpha().raw().toBuffer({ resolveWithObject: true }); const lin = (v) => (v / 255) ** 2.2; const A = Object.fromEntries(['POSITION', 'NORMAL', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0'].map((k) => [k, p.getAttribute(k)])); const n = A.POSITION.getCount(), id = new Map(), map = new Uint32Array(n), V = [], e = [];
+  for (let i = 0; i < n; i++) { const P = A.POSITION.getElement(i, []), k = P.map((x) => Math.round(x * 2e4)).join(); let j = id.get(k); if (j === undefined) { id.set(k, (j = V.length)); V.push({ P, N: [0, 0, 0], C: [0, 0, 0], n: 0, J: A.JOINTS_0.getElement(i, []), W: A.WEIGHTS_0.getElement(i, []) }); } map[i] = j; const v = V[j]; A.NORMAL.getElement(i, e); for (let c = 0; c < 3; c++) v.N[c] += e[c]; A.TEXCOORD_0.getElement(i, e); const x = Math.min(info.width - 1, Math.max(0, Math.round(e[0] * info.width - 0.5))), y = Math.min(info.height - 1, Math.max(0, Math.round(e[1] * info.height - 0.5))), o = (y * info.width + x) * 3; for (let c = 0; c < 3; c++) v.C[c] += lin(data[o + c]); v.n++; }
+  const src = p.getIndices().getArray(), idx = []; for (let i = 0; i < src.length; i += 3) { const [a, b, c] = [map[src[i]], map[src[i + 1]], map[src[i + 2]]]; if (a !== b && b !== c && a !== c) idx.push(a, b, c); }
+  const at = (type, arr, norm = false) => doc.createAccessor().setType(type).setArray(arr).setNormalized(norm).setBuffer(buf); const f = (g) => new Float32Array(V.flatMap(g)); const q = doc.createPrimitive().setMaterial(doc.createMaterial('far').setRoughnessFactor(1).setMetallicFactor(0));
+  q.setIndices(at('SCALAR', new Uint32Array(idx))).setAttribute('POSITION', at('VEC3', f((v) => v.P))).setAttribute('NORMAL', at('VEC3', f((v) => { const l = Math.hypot(...v.N) || 1; return v.N.map((x) => x / l); }))).setAttribute('JOINTS_0', at('VEC4', new Uint8Array(V.flatMap((v) => v.J)))).setAttribute('WEIGHTS_0', at('VEC4', f((v) => v.W))).setAttribute('COLOR_0', at('VEC4', new Uint16Array(V.flatMap((v) => [...v.C.map((x) => Math.round((x / v.n) * 65535)), 65535])), true)); return q; }
 function mk(q, l) { return doc.createNode(`body_lod${l}`).setMesh(doc.createMesh(`body_lod${l}`).addPrimitive(q)).setSkin(mn.getSkin()); }
 mn.dispose(); R.listTextures().forEach((t) => console.log(t.getName(), t.getSize(), t.getMimeType()));
 await doc.transform(prune({ keepLeaves: true }), dedup(), textureCompress({ encoder: sharp, targetFormat: 'webp', quality: 88, resize: [2048, 2048] }));
-await io.write('public/assets/chars/soldier.glb', doc);
+await io.write(`public/assets/chars/${NAME}.glb`, doc);

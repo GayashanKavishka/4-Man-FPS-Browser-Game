@@ -1,0 +1,15 @@
+{
+  "_note": "Computer voice of each speaker. engine: m1 or m2 (two male Sinhala voices). pitch above 1 sounds lighter and younger, below 1 deeper and heavier; speed is the pace; muffle softens it, as if spoken through cloth. After a change run: npm run assets:voices",
+  "voices": {
+    "Lalith": { "engine": "m1", "pitch": 1.0, "speed": 0.97 },
+    "Hakka": { "engine": "m2", "pitch": 0.98, "speed": 1.02 },
+    "Galta": { "engine": "m1", "pitch": 0.86, "speed": 1.05 },
+    "Saradiyal": { "engine": "m2", "pitch": 1.13, "speed": 1.08 },
+    "Pilot": { "engine": "m2", "pitch": 0.91, "speed": 1.1 }
+  },
+  "hostiles": [
+    { "engine": "m2", "pitch": 0.86, "speed": 1.15, "muffle": true },
+    { "engine": "m1", "pitch": 1.1, "speed": 1.18, "muffle": true },
+    { "engine": "m2", "pitch": 1.04, "speed": 1.22, "muffle": true }
+  ]
+}

@@ -1,4 +1,4 @@
-export interface Line { id: string; who: string; text: string; /** higher plays first */ priority?: number; /** seconds before the same id may repeat */ cooldown?: number; /** drops the line if not spoken within this many seconds */ ttl?: number; /** slot for a future recorded voice file */ audio?: string }
+export interface Line { id: string; who: string; text: string; /** Sinhala wording */ si?: string; /** entry in lines.json, which is also the recording's name */ line?: string; /** higher plays first */ priority?: number; /** seconds before the same id may repeat */ cooldown?: number; /** drops the line if not spoken within this many seconds */ ttl?: number }
 export interface Spoken extends Line { left: number }
 /** Prioritised radio queue: urgent lines interrupt, stale lines are dropped, repeats respect cooldowns. */
 export class DialogueQueue { current: Spoken | null = null; private q: (Line & { age: number; order: number })[] = []; private last = new Map<string, number>(); private t = 0; private n = 0; private gap = 0;

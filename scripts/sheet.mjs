@@ -1,0 +1,2 @@
+// node scripts/sheet.mjs out name ... : joins test-output/<name>.png pictures into one sheet, two per row
+import sharp from 'sharp'; const [out, ...n] = process.argv.slice(2), W = 800, H = 450; const im = await Promise.all(n.map((f) => sharp(`test-output/${f}.png`).resize(W, H).toBuffer())); await sharp({ create: { width: W * 2, height: H * Math.ceil(n.length / 2), channels: 3, background: '#000' } }).composite(im.map((input, i) => ({ input, left: (i % 2) * W, top: Math.floor(i / 2) * H }))).png().toFile(`test-output/${out}.png`);

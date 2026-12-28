@@ -4,29 +4,48 @@ Everything downloaded is CC0 (public domain dedication). `npm run assets:downloa
 
 ## AI disclosure
 
-The soldier model is **AI-assisted**: its base mesh and textures were generated with Meshy and then cleaned up in Blender by its publisher. Some stores, Steam among them, require this to be disclosed.
+- The soldier and enemy models are **AI-assisted**: the publisher generated the base meshes and textures with AI and then cleaned them up.
+- All voices are **AI-generated** Sinhala speech. The model cards do not say whose recordings the voices were trained on, or on what terms; ask the publishers if that matters for where you publish.
+
+Some stores, Steam among them, require AI content to be disclosed.
 
 ## Downloaded
 
 | Asset | Source | Licence | Changes made |
 |---|---|---|---|
-| Soldier (squad and hostiles) | [Grab3D soldier](https://grab3d.com/models/characters/soldier/) | CC0, see the publisher's `LICENSE.txt` | Reduced to three detail levels, textures resized, recoloured per character at run time |
-| Character animation | Quaternius, Universal Animation Library Standard, from [OpenGameArt](https://opengameart.org/) | CC0 | Retargeted to the soldier's skeleton |
+| Soldier (the team) | [Grab3D soldier](https://grab3d.com/models/characters/soldier/) | CC0, see the publisher's `LICENSE.txt` | Reduced to three detail levels, textures resized, recoloured per character at run time |
+| Enemies: "Casual Man" | [Grab3D man](https://grab3d.com/models/characters/man/) | CC0 | Hair flattened under the mask, three detail levels (the two far ones use baked vertex colours), recoloured in three clothing sets at run time |
+| Character animation | Quaternius, Universal Animation Library Standard, from [OpenGameArt](https://opengameart.org/) | CC0 | Retargeted to both skeletons |
 | Plants: `fern_02`, `calathea_orbifolia_01`, `pachira_aquatica_01`, `anthurium_botany_01`, `shrub_02`, `shrub_03`, `shrub_04` | [Poly Haven](https://polyhaven.com/models) | CC0 | Simplified, detail levels added |
 | Rocks and wood: `rock_moss_set_01`, `rock_moss_set_02`, `rock_07`, `rock_09`, `boulder_01`, `root_cluster_01`, `dead_tree_trunk` | Poly Haven | CC0 | Simplified, detail levels added |
 | Camp props: `old_military_crate`, `wooden_military_crate`, `ammo_box`, `vintage_radio_transceiver`, `classic_laptop`, `metal_jerrycan_green`, `barrel_03`, `Lantern_01` | Poly Haven | CC0 | Simplified |
 | Surfaces: `brown_mud_leaves_01`, `forest_leaves_03`, `muddy_tracks`, `mossy_rock`, `palm_bark`, `corrugated_iron_02`, `weathered_planks`, `concrete_moss`, `bark_brown_02` | [Poly Haven](https://polyhaven.com/textures) | CC0 | Resized and repacked |
 | Sky light: `rainforest_trail` | [Poly Haven](https://polyhaven.com/hdris) | CC0 | None |
+| Gunshots (all weapons) | ["Gunshots 8.ogg"](https://commons.wikimedia.org/wiki/File:Gunshots_8.ogg) by aradlaw, from PDsounds.org, via Wikimedia Commons | Public domain | Cut into 8 single shots, peak-normalised (`npm run assets:sfx`); each weapon pitches and filters them differently in the game |
+| Voices of the team and enemies | Generated with [SinhalaVITS-TTS-M1](https://huggingface.co/dialoglk/SinhalaVITS-TTS-M1) and [M2](https://huggingface.co/dialoglk/SinhalaVITS-TTS-M2) (Dialog and University of Moratuwa) | MPL-2.0 (models; they are not shipped) | Pitch and pace changed per character, trimmed, loudness-normalised, MP3; radio effect added in the game |
+| Sinhala subtitle font: Noto Sans Sinhala | npm package `@fontsource/noto-sans-sinhala` | SIL Open Font License | None |
+
+## Making the voices again
+
+`npm run assets:voices` needs, once:
+
+1. `uv venv --python 3.11 .asset-cache/sinhala/venv`
+2. `uv pip install --python .asset-cache/sinhala/venv/Scripts/python.exe "coqui-tts==0.27.*" "torch<2.9" "torchaudio<2.9" "transformers<5" soundfile numpy six`
+3. From each model page above, download the checkpoint as `model.pth`, its settings as `config.json`, and `romanizer.py`, into `.asset-cache/sinhala/m1/` (Sanjaya) and `m2/` (Roshan). About 2 GB in total.
+4. `ffmpeg-static` installed with npm in `.asset-cache/tools/`
+
+Checkpoints are loaded in PyTorch's weights-only mode, so they cannot run code. The cast is in `src/audio/cast.json`. The 16-speaker model `deathlegionteam/sinhala-tts-vits` was also tried and rejected: every voice came out as noise.
 
 ## Made in code for this project
 
-Canopy trees, palms, banana plants, vines, grass, water, camp buildings, ruins, all rifles, packs and gear, first-person arms, effects, and every sound.
+Face coverings, ammunition rigs, bandoliers and satchels of the enemies (a fictional group: no flags, slogans or symbols), the helicopter (a fictional type without markings) and its sound, canopy trees, palms, banana plants, vines, grass, water, camp buildings, ruins, all rifles, packs and gear, first-person arms, effects, and every sound except the gunshots and voices.
 
 ## Placeholders to replace
 
 | Placeholder | Where | Replace with |
 |---|---|---|
-| All sound effects and ambience (synthesised) | `src/audio/Audio.ts` | Recorded audio |
-| Dialogue voices (radio click and subtitles; optional browser speech, off by default) | `src/audio/Audio.ts` | Recorded lines |
-| One shared face and body for all characters | `scripts/assets/soldier.mjs`, `src/characters/roster.ts` | Individual character models |
+| Footsteps, impacts, reloads and ambience (synthesised) | `src/audio/Audio.ts` | Recorded audio |
+| One gunshot recording shared by all weapons | `public/assets/sfx/shot_1..8.wav` | Weapon-specific recordings with the same file names |
+| Synthetic Sinhala voices | `public/assets/voice/<line id>.mp3` | Recorded actors; keep the file names |
+| One shared body for the team and one for the enemies | `scripts/assets/soldier.mjs`, `src/characters/roster.ts` | Individual character models |
 | Rifles and first-person arms | `src/weapons/carbine.ts`, `src/player/arms.ts` | Artist-made models |

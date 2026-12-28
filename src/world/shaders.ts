@@ -1,6 +1,6 @@
 import * as T from 'three';
 export const SUN_DIR = new T.Vector3(-0.42, 0.66, -0.58).normalize();
-export const uTime = { value: 0 };
+export const uTime = { value: 0 }; /** Helicopter downwash: x, z, strength. */ export const uWash = { value: new T.Vector3() };
 export const FOG = { density: { value: 0.0125 }, color: new T.Color('#8a9f86') };
 /** Replaces three's fog with height-aware fog that glows towards the sun. Must run before any material compiles. */
 export function installFog() {
@@ -20,12 +20,12 @@ export interface FoliageOpts { wind: number; maxDist: number; translucency?: num
 export function foliage(m: T.MeshStandardMaterial, o: FoliageOpts) {
   m.side = T.DoubleSide; m.metalness = 0; if (o.tint) m.color.set(o.tint);
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = uTime; sh.uniforms.uMaxD = { value: o.maxDist };
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nuniform float uTime,uMaxD; varying float vVar;`).replace('#include <begin_vertex>', `#include <begin_vertex>
+    sh.uniforms.uTime = uTime; sh.uniforms.uWash = uWash; sh.uniforms.uMaxD = { value: o.maxDist };
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nuniform float uTime,uMaxD; uniform vec3 uWash; varying float vVar;`).replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
         vec3 ip=instanceMatrix[3].xyz; float ph=ip.x*.35+ip.z*.27; vVar=fract(sin(dot(ip.xz,vec2(12.99,78.23)))*43758.5);
         float gust=.55+.45*sin(uTime*.6+ip.x*.05+ip.z*.04); float hgt=max(0.,position.y);
-        float w=${o.wind.toFixed(4)}*gust*hgt; transformed.x+=w*(sin(uTime*1.7+ph+position.y*.6)+.4*sin(uTime*4.3+ph*3.+position.x*3.)); transformed.z+=w*(cos(uTime*1.4+ph)+.4*sin(uTime*3.7+position.z*3.+ph));
+        float w=${o.wind.toFixed(4)}*gust*hgt; float wsh=uWash.z*(1.-smoothstep(5.,30.,distance(ip.xz,uWash.xy))); w*=1.+wsh*1.3; transformed.xz+=wsh*min(hgt,1.4)*.075*vec2(sin(uTime*13.+ph*7.),cos(uTime*11.3+ph*5.)); transformed.x+=w*(sin(uTime*1.7+ph+position.y*.6)+.4*sin(uTime*4.3+ph*3.+position.x*3.)); transformed.z+=w*(cos(uTime*1.4+ph)+.4*sin(uTime*3.7+position.z*3.+ph));
         ${o.maxDist < 90 ? 'transformed*=1.-smoothstep(uMaxD*.72,uMaxD,distance(ip,cameraPosition));' : ''}
       #else
         vVar=.5;
