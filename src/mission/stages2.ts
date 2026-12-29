@@ -1,6 +1,6 @@
 /** Mission 2, stage by stage. Pure data, like stages.ts. */
 export type Stage2Id = 'arrive' | 'walk' | 'post' | 'street' | 'clear' | 'advance' | 'listen' | 'square' | 'school' | 'inside' | 'freed' | 'escort' | 'pickup' | 'chase' | 'armour' | 'home';
-export interface Facts2 { sceneDone: boolean; /** the captain has walked his route to the end, with the player near him */ together: boolean; postAlive: number; streetAlive: number; squareAlive: number; doctorFree: boolean; /** player and doctor are at the edge of the jungle road */ atRoad: boolean; /** the player got into the jeep */ aboard: boolean; bikesLeft: number; armourDead: boolean }
+export interface Facts2 { sceneDone: boolean; /** the captain has walked his route to the end, with the player near him */ together: boolean; postAlive: number; streetAlive: number; squareAlive: number; doctorFree: boolean; /** player and doctor are at the edge of the jungle road */ atRoad: boolean; /** the player got into the jeep */ aboard: boolean; bikesLeft: number; /** the armoured car and every bike with it are finished */ armourDead: boolean }
 export interface Stage2 { objective: string; detail: string; next: Stage2Id | null; done: (f: Facts2) => boolean }
 export const STAGES2: Record<Stage2Id, Stage2> = {
   arrive: { objective: 'Mission briefing', detail: 'Listen to Captain Lalith', next: 'walk', done: (f) => f.sceneDone },
@@ -17,6 +17,6 @@ export const STAGES2: Record<Stage2Id, Stage2> = {
   escort: { objective: 'Bring the doctor to the jungle road', detail: 'Leave by the back door and keep him alive', next: 'pickup', done: (f) => f.atRoad },
   pickup: { objective: 'Get in the jeep', detail: 'Hold the road until it arrives, then press F', next: 'chase', done: (f) => f.aboard },
   chase: { objective: 'Stop the bikes', detail: 'Shoot from the back of the jeep. Press C to duck.', next: 'armour', done: (f) => f.bikesLeft === 0 },
-  armour: { objective: 'Destroy the armoured car', detail: 'Bullets do nothing. Press 3 for the rocket launcher.', next: 'home', done: (f) => f.armourDead },
+  armour: { objective: 'Destroy the armoured car', detail: 'Rockets for the car (3), rifle for the bikes (1)', next: 'home', done: (f) => f.armourDead },
   home: { objective: 'Mission complete', detail: '', next: null, done: () => false } };
 export const advance2 = (id: Stage2Id, f: Facts2): Stage2Id => { const s = STAGES2[id]; return s.next && s.done(f) ? s.next : id; };

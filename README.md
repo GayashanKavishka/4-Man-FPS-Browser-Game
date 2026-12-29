@@ -26,7 +26,7 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 |---|---|
 | W A S D, mouse | Move, look |
 | Left / right mouse | Fire / aim |
-| 1 / 2, or Q | Rifle / silenced pistol |
+| 1 / 2, or Q or mouse wheel | Rifle / silenced pistol. With the rocket launcher, Q and the wheel switch between it and the rifle |
 | 3 | Rocket launcher, once Captain Lalith has handed it to you (mission 2) |
 | R | Reload |
 | Shift | Sprint |
@@ -75,7 +75,7 @@ Captain Lalith and Saradiyal arrive by jeep while Lalith explains the task: Doct
 - **Inside the school** use the silenced pistol. If a guard notices you, you have 30 seconds: silence everyone who knows, or reach the doctor, or the mission fails.
 - **The doctor** follows you out and has his own health bar. He recovers when he is not under fire.
 - **In the jeep** you stand in the back. Shooting a bike's driver stops the bike. C ducks and makes you harder to hit.
-- **The armoured car** ignores bullets and takes two rockets. Lalith hands over more when you run out.
+- **The armoured car** ignores bullets and takes four rockets. It swerves and fires long bursts, so duck between shots. Two pairs of bikes join it, and the mission ends only when all of them are stopped as well: switch to the rifle (1) for them and back to the launcher (3). Lalith hands over more when you run out.
 
 The stages are in [src/mission/stages2.ts](src/mission/stages2.ts), the events in [src/mission/Mission2.ts](src/mission/Mission2.ts), the vehicles' behaviour in [src/mission/Convoy.ts](src/mission/Convoy.ts) and the map in [src/world/town.ts](src/world/town.ts). In development, `?m=2` in the address opens this mission directly.
 
