@@ -119,6 +119,8 @@ Resolution drops automatically when the frame rate sags. Change the preset in Se
 | `node scripts/play.mjs [name ...]` | Browser play-tests (needs `npm run dev` and Chrome) |
 | `node scripts/prod.mjs` | Loads the production build and plays into the mission with real input |
 | `node scripts/m2.mjs name=stage:seconds ...` | Pictures of mission 2 from any stage, in `test-output/` |
+| `node scripts/gait.mjs name [set=a] [set=b] [set=c]` | Film strips of walking, running, crouching and kneeling, with measured foot sliding, in `test-output/` |
+| `node scripts/moves.mjs` | Pictures of the same movements in the game |
 | `node scripts/perf-game.mjs [town] high` | Frame rate with the full game running (`town` for mission 2); run it alone |
 
 ## Known limitations
