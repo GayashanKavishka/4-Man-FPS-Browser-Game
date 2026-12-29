@@ -1,8 +1,9 @@
 import * as T from 'three';
-export const SUN_DIR = new T.Vector3(-0.42, 0.66, -0.58).normalize();
+import { LEVEL } from '../state/save'; /** Morning in the jungle, late afternoon in the town. */ const EVENING = LEVEL === 2;
+export const SUN_DIR = (EVENING ? new T.Vector3(-0.72, 0.5, 0.36) : new T.Vector3(-0.42, 0.66, -0.58)).normalize();
 export const uTime = { value: 0 }; /** Helicopter downwash: x, z, strength. */ export const uWash = { value: new T.Vector3() };
 /** A man moving in a bush: x, z, strength. */ export const uRustle = { value: new T.Vector3() };
-export const FOG = { density: { value: 0.0125 }, color: new T.Color('#8a9f86') };
+export const FOG = { density: { value: EVENING ? 0.0088 : 0.0125 }, color: new T.Color(EVENING ? '#a59e84' : '#8a9f86') };
 /** Replaces three's fog with height-aware fog that glows towards the sun. Must run before any material compiles. */
 export function installFog() {
   const C = T.ShaderChunk as Record<string, string>; const s = SUN_DIR;

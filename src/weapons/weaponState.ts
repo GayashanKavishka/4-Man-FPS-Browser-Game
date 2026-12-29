@@ -1,6 +1,6 @@
 export interface WeaponSpec { mag: number; rpm: number; tactical: number; empty: number; damage: number }
 export const CARBINE: WeaponSpec = { mag: 30, rpm: 720, tactical: 2.05, empty: 2.75, damage: 34 };
-/** Silenced pistol: one shot per click, quiet, and deadly against a man who suspects nothing. */ export const PISTOL: WeaponSpec = { mag: 15, rpm: 380, tactical: 1.55, empty: 1.95, damage: 38 }; export const SNEAK = 3; export type GunKind = 'rifle' | 'pistol';
+/** Silenced pistol: one shot per click, quiet, and deadly against a man who suspects nothing. */ export const PISTOL: WeaponSpec = { mag: 15, rpm: 380, tactical: 1.55, empty: 1.95, damage: 38 }; export const SNEAK = 3; export type GunKind = 'rifle' | 'pistol' | 'rocket'; /** Its damage comes from the explosion. */ export const LAUNCHER: WeaponSpec = { mag: 1, rpm: 60, tactical: 2.3, empty: 2.3, damage: 0 };
 /** Most spare rounds the player can carry. */ export const CARRY = { rifle: 240, pistol: 90 } as const;
 export const HIT_MULT = { head: 3.4, torso: 1, limb: 0.62 } as const;
 /** Ammunition, fire-rate and reload rules. One extra round stays chambered after a tactical reload. */

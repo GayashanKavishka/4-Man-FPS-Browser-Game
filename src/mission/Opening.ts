@@ -1,4 +1,4 @@
-import * as T from 'three'; import type { Game } from '../game/Game'; import { Soldier } from '../characters/Soldier'; import { GUARDS } from '../characters/roster'; import { AMBUSHERS, type V2 } from '../world/layout'; import { uRustle } from '../world/shaders'; import { groundY } from '../world/terrainHeight'; import { clamp, dampAngle, smooth } from '../core/math'; import type { LineId } from '../audio/lines';
+import * as T from 'three'; import type { Game } from '../game/Game'; import { Soldier } from '../characters/Soldier'; import { GUARDS } from '../characters/roster'; import { AMBUSHERS, type V2 } from '../world/layout'; import { uRustle } from '../world/shaders'; import { groundY } from '../world/terrainHeight'; import { clamp, dampAngle, smooth } from '../core/math'; import type { Extraction } from './Extraction'; import type { LineId } from '../audio/lines';
 /** Length of the ambush, after which Captain Lalith's briefing begins. */ export const AMBUSH = 23.5; const HIT = [10.2, 10.85];
 /** The guards stroll down the jungle path towards the waiting team. */ const FROM: V2 = [-18.2, 84.2], TO: V2 = [-9.2, 94.3]; const DIR = Math.atan2(TO[0] - FROM[0], TO[1] - FROM[1]);
 /** Each man waits hidden, gets up (or steps out) at `out` seconds, and walks by `via` to his place at the bodies. */
@@ -7,7 +7,7 @@ type Man = { at: V2; out: number; bush: boolean; via: V2; to: V2 }; const TEAM: 
 export class Opening { private guards: Soldier[]; private t = -1; private said = 0; private shots = 0; private mt = 0; private risen: Record<string, boolean> = {};
   constructor(private g: Game) { this.guards = GUARDS.map((d) => { const s = new Soldier(g.militantGltf, d); g.scene.add(s.root); return s; }); this.show(false); }
   private show(v: boolean) { for (const s of this.guards) { s.visible = v; s.root.visible = v; } }
-  private get team() { const g = this.g, m = Object.fromEntries(g.squad.members.map((x) => [x.s.def.name, x.s])) as Record<string, Soldier>; m.Saradiyal = g.mission.ex.twin; return m; }
+  private get team() { const g = this.g, m = Object.fromEntries(g.squad.members.map((x) => [x.s.def.name, x.s])) as Record<string, Soldier>; m.Saradiyal = (g.mission.ex as Extraction).twin; return m; }
   private stand(s: Soldier, p: V2, yaw: number) { s.pos.set(p[0], groundY(...p), p[1]); s.yaw = s.aimYaw = yaw; s.aimPitch = 0; s.speed = 0; }
   /** The four men lined up behind the title. */
   menu(dt: number) { const g = this.g, c = g.camera, t = (this.mt += dt), T4 = this.team; g.squad.scripted = true; T4.Saradiyal.visible = true; /* metres ahead of the camera, metres to its right, turn */ const P: Record<string, [number, number, number]> = { Lalith: [3.7, 0.95, 0.05], Hakka: [4.5, 0.2, 0.2], Saradiyal: [4.4, 1.7, -0.15], Galta: [5.1, 2.45, -0.3] }; const cam: V2 = [-3.5 + Math.sin(t * 0.16) * 0.1, 103.1 - Math.sin(t * 0.16) * 0.14], ax = 0.84, az = 0.54;

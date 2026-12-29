@@ -6,6 +6,8 @@
     "Galta": { "engine": "m1", "pitch": 0.86, "speed": 1.05 },
     "Saradiyal": { "engine": "m2", "pitch": 1.13, "speed": 1.08 },
     "Pilot": { "engine": "m2", "pitch": 0.91, "speed": 1.1 },
+    "Driver": { "engine": "m1", "pitch": 1.14, "speed": 1.1 },
+    "Doctor": { "engine": "m2", "pitch": 0.94, "speed": 0.96 },
     "GuardA": { "engine": "m1", "pitch": 1.08, "speed": 1.0, "muffle": true },
     "GuardB": { "engine": "m2", "pitch": 0.88, "speed": 1.0, "muffle": true }
   },

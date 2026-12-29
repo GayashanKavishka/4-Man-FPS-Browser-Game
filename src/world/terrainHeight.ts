@@ -1,7 +1,9 @@
 import { fbm, lerp, smooth, clamp } from '../core/math';
-import { CAMP, CAMP_H, CAMP_R, HALF, LZ, OUTPOST, OVERLOOK, RUINS, SPAWN, WORLD, dist2, pathDist, streamZ } from './layout';
+import { LEVEL } from '../state/save'; import { LANE, TOWN_H, ringDist, streetDist, townDist, trackDist } from './town'; import { CAMP, CAMP_H, CAMP_R, HALF, LZ, OUTPOST, OVERLOOK, RUINS, SPAWN, WORLD, dist2, pathDist, streamZ } from './layout';
+/** Mission 2: gentle jungle, a level town, and a ring road that follows only the broad swells. */
+function townHeight(x: number, z: number) { const broad = TOWN_H + (fbm(x * 0.012 + 40, z * 0.012 + 9, 2) - 0.5) * 7, pd = Math.min(ringDist(x, z) - LANE, trackDist(x, z) - 0.9, streetDist(x, z)); let h = broad + (fbm(x * 0.055 + 3, z * 0.055 + 8, 3) - 0.5) * 3 * smooth(0.2, 8, pd) + (fbm(x * 0.35, z * 0.35, 2) - 0.5) * 0.25 * smooth(0, 2, pd); h = lerp(h, TOWN_H, smooth(24, 5, townDist(x, z))); return h + smooth(108, 146, Math.max(Math.abs(x), Math.abs(z))) * 17; }
 /** Analytic terrain height; everything else samples the baked grid below so visuals, physics and AI agree. */
-export function rawHeight(x: number, z: number) {
+export function rawHeight(x: number, z: number) { if (LEVEL === 2) return townHeight(x, z);
   const low = (fbm(x * 0.011 + 40, z * 0.011 + 12, 3) - 0.5) * 13 + 3.0; const od = dist2(x, z, OVERLOOK);
   let h = low + (fbm(x * 0.055 + 3, z * 0.055 + 8, 3) - 0.5) * 3.4 + 5.2 * Math.exp(-(od * od) / 340);
   const base = low + 5.2 * Math.exp(-(od * od) / 340); const pd = pathDist(x, z);

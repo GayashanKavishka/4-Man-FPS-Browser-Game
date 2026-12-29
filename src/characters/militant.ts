@@ -7,12 +7,12 @@ export const OUTFITS: Outfit[] = [
   { jacket: '#6d5238', trousers: '#34363a', shirt: '#7a705c', boots: '#231c17', cloth: '#5e3a30', cap: '#26241f', rig: '#3a3226' },
   { jacket: '#46535e', trousers: '#594d3c', shirt: '#2b2a29', boots: '#35281d', cloth: '#39424a', cap: '#2f2a25', rig: '#4a4232' }];
 /** Recolours the base model by body area, measured in its bind pose; used by both the textured and the far, vertex-coloured detail levels. */
-export function dress(m: T.MeshStandardMaterial, o: Outfit, skin: string) { const U = Object.fromEntries(([['uJ', o.jacket], ['uT', o.trousers], ['uS', o.shirt], ['uB', o.boots], ['uK', skin]]).map(([k, c]) => [k, { value: new T.Color(c) }])); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBind;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind=position;');
+export function dress(m: T.MeshStandardMaterial, o: Outfit, skin: string, face = false) { const U = Object.fromEntries(([['uJ', o.jacket], ['uT', o.trousers], ['uS', o.shirt], ['uB', o.boots], ['uK', skin]]).map(([k, c]) => [k, { value: new T.Color(c) }])); m.onBeforeCompile = (s) => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBind;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind=position;');
   s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBind; uniform vec3 uJ,uT,uS,uB,uK;').replace('#include <color_fragment>', `#include <color_fragment>
   { vec3 c=diffuseColor.rgb; float l=dot(c,vec3(.3,.55,.15)), ax=abs(vBind.x), y=vBind.y; float d=clamp(l/.095,.3,1.2);
     vec3 cloth=mix(uJ*d, uS*clamp(l/.75,.4,1.), smoothstep(.2,.36,l)); float leg=smoothstep(1.01,.99,y)*smoothstep(.0,.006,c.b-c.r)*step(ax,.38); leg=max(leg,smoothstep(.93,.91,y)*step(ax,.36));
     cloth=mix(cloth,uT*clamp(l/.075,.3,1.15),leg); cloth=mix(cloth,uB*clamp(l/.6,.35,1.2),smoothstep(.135,.115,y)); float hand=step(.4,ax)*smoothstep(1.0,.985,y); cloth=mix(cloth,mix(c,vec3(l),.4)*uK*.72,hand);
-    float mud=smoothstep(.5,.0,y)*.45; diffuseColor.rgb=mix(cloth,vec3(.055,.04,.024),mud); }`); }; m.customProgramCacheKey = () => 'militant'; }
+    ${face ? 'cloth=mix(cloth,c*uK*1.15,smoothstep(1.462,1.475,y));' : ''} float mud=smoothstep(.5,.0,y)*.45; diffuseColor.rgb=mix(cloth,vec3(.055,.04,.024),mud); }`); }; m.customProgramCacheKey = () => (face ? 'civil' : 'militant'); }
 
 const V = (x: number, y: number, z: number) => new T.Vector3(x, y, z);
 /** Head covering profile: height, half width, back, front (bind pose, metres). */
