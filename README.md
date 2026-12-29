@@ -29,20 +29,24 @@ Open http://localhost:5188 and choose **Start mission**. For a production build:
 | 1 / 2, or Q | Rifle / silenced pistol |
 | R | Reload |
 | Shift | Sprint |
-| Ctrl or C | Crouch (C toggles) |
-| Z | Lie down, on level open ground only (Z, C or sprint to get up) |
+| C | Crouch (toggle) |
+| Ctrl | Lie down, on level open ground only (Ctrl, C, Space or sprint to get up) |
 | Space | Jump |
 | E (hold) | Take the documents, disable the radio, search bodies for ammunition (once each) |
 | F | Get in the helicopter, at its open door |
 | Esc | Pause |
 
-Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere, crouch with C.
+Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
 
 ## The mission
 
 Insertion, jungle trek, two guards at the stream, a small camp at the old storehouse, two more guards, the ridge above the main camp, the main camp, recover the records, extraction, hold the landing zone, get in the helicopter. Each stage is a checkpoint. The guards before each camp and everyone in the small camp must be taken down before the team moves on. Before each camp the team gets behind cover and Captain Lalith explains the plan: until he has finished (Space skips) nobody can fire and no enemy notices you. At the camp the captain leads you round the quiet left side, then covers you while you go to the hut. If you head for the right side instead, he follows your choice: quicker and louder. If shooting starts, he pushes towards the hut. Disabling the radio in the hut prevents reinforcements.
 
 An enemy who fires from more than 25 m away, or from behind leaves, gets a red outline while he is shooting. It does not show through walls or tree trunks.
+
+### Ammunition
+
+Stand next to a fallen enemy and hold E to search him: 30 rifle rounds and 8 pistol rounds (60 rifle rounds from a heavy gunner), once per body. The menu and the first kill both remind you.
 
 ### Going quietly
 
