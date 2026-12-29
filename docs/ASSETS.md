@@ -20,7 +20,8 @@ Some stores, Steam among them, require AI content to be disclosed.
 | Rocks and wood: `rock_moss_set_01`, `rock_moss_set_02`, `rock_07`, `rock_09`, `boulder_01`, `root_cluster_01`, `dead_tree_trunk` | Poly Haven | CC0 | Simplified, detail levels added |
 | Camp props: `old_military_crate`, `wooden_military_crate`, `ammo_box`, `vintage_radio_transceiver`, `classic_laptop`, `metal_jerrycan_green`, `barrel_03`, `Lantern_01` | Poly Haven | CC0 | Simplified |
 | Town and school props (mission 2): `SchoolDesk_01`, `SchoolChair_01`, `standing_chalkboard_01`, `wooden_bookshelf_worn`, `metal_office_desk`, `plastic_monobloc_chair_01`, `concrete_road_barrier`, `covered_car`, `street_lamp_01`, `plastic_crate_01`, `cardboard_box_01`, `old_tyre`, `trashbag`, `cement_bag`, `planter_pot_clay`, `utility_box_01` | Poly Haven | CC0 | Simplified |
-| Houses, school, jeep, bikes, armoured car, rocket launcher | Built in code for this game | Project | None |
+| Weapon pictures beside the ammunition (`public/assets/ui`) | Rendered from the game's own weapon models by `scripts/assets/icons.mjs`; run it again after changing a weapon | Project | None |
+| Houses, school, jeep, bikes, armoured car, rocket launcher; the four SF Riders motorcycles, base, ruins and huts of mission 3; its two enemy gunships, anti-aircraft truck and door machine gun | Built in code for this game | Project | None |
 | Surfaces: `brown_mud_leaves_01`, `forest_leaves_03`, `muddy_tracks`, `mossy_rock`, `palm_bark`, `corrugated_iron_02`, `weathered_planks`, `concrete_moss`, `bark_brown_02`, `worn_asphalt`, `worn_plaster_wall`, `clay_roof_tiles_02`, `concrete_floor_worn_001`, `painted_metal_shutter` | [Poly Haven](https://polyhaven.com/textures) | CC0 | Resized and repacked |
 | Sky light: `rainforest_trail` | [Poly Haven](https://polyhaven.com/hdris) | CC0 | None |
 | Gunshots (all weapons) | ["Gunshots 8.ogg"](https://commons.wikimedia.org/wiki/File:Gunshots_8.ogg) by aradlaw, from PDsounds.org, via Wikimedia Commons | Public domain | Cut into 8 single shots, peak-normalised (`npm run assets:sfx`); each weapon pitches and filters them differently in the game |
@@ -52,4 +53,7 @@ The menu theme, an original piece written as code in `scripts/assets/theme.ts` a
 | One gunshot recording shared by all weapons | `public/assets/sfx/shot_1..8.wav` | Weapon-specific recordings with the same file names |
 | Synthetic Sinhala voices | `public/assets/voice/<line id>.mp3` | Recorded actors; keep the file names |
 | One shared body for the team and one for the enemies | `scripts/assets/soldier.mjs`, `src/characters/roster.ts` | Individual character models |
+| The four SF Riders motorcycles | `src/world/warbikes.ts` | Artist-made models; keep the seat, grip and peg positions in `WAR` |
+| Enemy gunships, anti-aircraft truck, door machine gun | `src/world/Gunship.ts`, `src/world/flak.ts`, `src/weapons/doorgun.ts` | Artist-made models; keep them free of real markings |
+| Sitting, mounting and falling poses of the riders | `src/mission/seat.ts`, `src/mission/Wrecks.ts` | Motion-captured animation |
 | Rifles and first-person arms | `src/weapons/carbine.ts`, `src/player/arms.ts` | Artist-made models |

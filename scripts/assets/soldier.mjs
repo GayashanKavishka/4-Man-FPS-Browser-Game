@@ -56,8 +56,7 @@ for (const a of srcDoc.getRoot().listAnimations()) {
 }
 await doc.transform(weld());
 const mn = R.listNodes().find((n) => n.getMesh()), prim = mn.getMesh().listPrimitives()[0];
-// The militant wears a mask: pull the bulky hair in to a head-sized shape so the mask can fit closely over it.
-if (NAME === 'militant') { const P = prim.getAttribute('POSITION'), v = [], C = [0, 1.69, -0.012], E = [0.083, 0.112, 0.1]; for (let i = 0; i < P.getCount(); i++) { P.getElement(i, v); if (v[1] < 1.6 || Math.abs(v[0]) > 0.16) continue; const q = v.map((x, k) => (x - C[k]) / E[k]), l = Math.hypot(...q); if (l > 1) P.setElement(i, v.map((x, k) => C[k] + (E[k] * q[k]) / l)); } }
+// Hair under a mask is pulled in when the game loads (hood() in militant.ts); the file keeps the real head, which the doctor shows.
 const [COUNTS, UVW] = NAME === 'militant' ? [[42000, 12000, 3400], +(process.env.UVW ?? 6)] : [[26000, 8000, 2400], 0.6]; // the militant's texture is cut into many small islands
 const far = NAME === 'militant' ? await vertexColoured(prim) : null; // its many small texture islands cannot survive heavy simplification
 COUNTS.forEach((c, l) => { const q = far && l ? simplifyPrim(doc, far, c) : simplifyPrim(doc, prim, c, 1, UVW); console.log('lod', l, tris(q)); mn.getParentNode() ? mn.getParentNode().addChild(mk(q, l)) : R.listScenes()[0].addChild(mk(q, l)); }); far?.dispose();

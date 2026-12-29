@@ -6,6 +6,7 @@ type Man = { at: V2; out: number; bush: boolean; via: V2; to: V2 }; const TEAM: 
 /** Everything before the mission proper: the team standing in the menu, and the two relaxed guards who meet them first. */
 export class Opening { private guards: Soldier[]; private t = -1; private said = 0; private shots = 0; private mt = 0; private risen: Record<string, boolean> = {};
   constructor(private g: Game) { this.guards = GUARDS.map((d) => { const s = new Soldier(g.militantGltf, d); g.scene.add(s.root); return s; }); this.show(false); }
+  guard(i: number) { return this.guards[i]; }
   private show(v: boolean) { for (const s of this.guards) { s.visible = v; s.root.visible = v; } }
   private get team() { const g = this.g, m = Object.fromEntries(g.squad.members.map((x) => [x.s.def.name, x.s])) as Record<string, Soldier>; m.Saradiyal = (g.mission.ex as Extraction).twin; return m; }
   private stand(s: Soldier, p: V2, yaw: number) { s.pos.set(p[0], groundY(...p), p[1]); s.yaw = s.aimYaw = yaw; s.aimPitch = 0; s.speed = 0; }

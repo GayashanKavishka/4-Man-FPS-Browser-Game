@@ -1,6 +1,6 @@
 # 4-MAN
 
-A first-person shooter for the browser with two missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage. The dialogue is in Sinhala, with Sinhala and English subtitles.
+A first-person shooter for the browser with three missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, and at last with the SF Riders, on motorcycles through a mountain jungle. The dialogue is in Sinhala, with Sinhala and English subtitles.
 
 | Team | Role |
 |---|---|
@@ -34,14 +34,16 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | Ctrl | Lie down, on level open ground only (Ctrl, C, Space or sprint to get up) |
 | Space | Jump |
 | E (hold) | Take the documents, disable the radio, free the hostage, search bodies for ammunition (once each) |
-| F | Get in the helicopter, at its open door, or in the jeep |
+| F | Get in the helicopter, at its open door, in the jeep, or back on the motorcycle |
+| W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
+| R (on the motorcycle) | Put it back on the road |
 | Esc | Pause |
 
 Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
 
 ## Menu and saved progress
 
-**Continue** appears when there is a saved checkpoint. **New game** starts Mission 1. **Missions** starts either mission directly; both are always open. After Mission 1 the results screen offers the next mission.
+**Continue** appears when there is a saved checkpoint. **New game** starts Mission 1. **Missions** starts any mission directly; all are always open. After Missions 1 and 2 the results screen counts down 12 seconds, then the next mission loads, shows its briefing and starts by itself. The browser hands over the mouse only after a click, so click once during the opening scene; if you don't, the game waits when the scene ends.
 
 Every checkpoint is saved in the browser's local storage, one save at a time. It stays on that browser and computer, and clearing the site's data removes it. Only one mission's map is loaded at a time, so changing mission reloads the page and shows a briefing. The code is in [src/state/save.ts](src/state/save.ts).
 
@@ -79,12 +81,47 @@ Captain Lalith and Saradiyal arrive by jeep while Lalith explains the task: Doct
 
 The stages are in [src/mission/stages2.ts](src/mission/stages2.ts), the events in [src/mission/Mission2.ts](src/mission/Mission2.ts), the vehicles' behaviour in [src/mission/Convoy.ts](src/mission/Convoy.ts) and the map in [src/world/town.ts](src/world/town.ts). In development, `?m=2` in the address opens this mission directly.
 
+## Mission 3: Iron Riders
+
+Operation Rana. Saradiyal joins the SF Riders: four different motorcycles, each with a rider and a soldier behind him. You sit behind Rider 4.
+
+1. **Assignment** and **convoy**: two scenes, at the base and on the road.
+2. **Patrol**: look around and shoot from the back seat. C ducks behind the rider.
+3. **Roadblock**: the four machines swing across the road and everyone gets off and fights from behind them. When the road is clear, press F at your motorcycle to get back on. You ride on with enemy bikes behind you.
+4. **Ambush**: a scene in which three motorcycles are lost, one to a rocket, one to a burst tyre and one to a felled palm. Rider 4 is hit. Then you hold off the attack from behind the last machine.
+5. **Last ride**: you change seats and drive about 500 m through a stream, round logs and rocks and up the mountain road, with enemies beside and behind you.
+6. **Extraction**: the helicopter covers the climb, lands in the clearing and takes both men aboard.
+
+7. **The sky fight**: on the way home you kneel at the machine gun in the helicopter's left door. A gunship attacks with guns and missiles, then a truck with twin anti-aircraft guns opens fire from a clearing. When both are destroyed, a bigger armoured gunship arrives: its engine, under the rotor, is the weak point, and below half strength it fires missiles in pairs. When it is beaten, a scene shows it crash in the clearing and the helicopter race for the camp.
+
+In the sky fight, hold the fire button, aim with the right button, change the belt with R (it also changes by itself when empty) and drop flares with F. Missiles can be shot down too. The helicopter has its own health bar, and the mission fails when it is empty. Each enemy destroyed repairs some of the damage. If you lose to the armoured gunship, you start again from its arrival.
+
+Every playable part is a checkpoint, and Space skips the scenes. Nobody on the team can be killed: the other crews crawl clear, cover you, and are collected later.
+
+| Part | Code |
+|---|---|
+| Order of the stages | [src/mission/stages3.ts](src/mission/stages3.ts) |
+| Scenes, enemies, camera shots | [src/mission/Mission3.ts](src/mission/Mission3.ts) |
+| Taking cover behind the motorcycles | [src/mission/Cover.ts](src/mission/Cover.ts) |
+| Formation, crews, chase camera | [src/mission/Riders.ts](src/mission/Riders.ts) |
+| Motorcycle physics | [src/player/BikeDrive.ts](src/player/BikeDrive.ts) |
+| The four motorcycles | [src/world/warbikes.ts](src/world/warbikes.ts) |
+| The three losses | [src/mission/Wrecks.ts](src/mission/Wrecks.ts) |
+| Helicopter and rescue | [src/mission/Rescue.ts](src/mission/Rescue.ts) |
+| Sky fight: gunships, missiles, flares, difficulty numbers (`SKY`) | [src/mission/SkyFight.ts](src/mission/SkyFight.ts) |
+| Gunships, anti-aircraft truck, door gun | [src/world/Gunship.ts](src/world/Gunship.ts), [src/world/flak.ts](src/world/flak.ts), [src/weapons/doorgun.ts](src/weapons/doorgun.ts) |
+| Road, clearings, obstacles | [src/world/trail.ts](src/world/trail.ts) |
+
+In development, `?m=3` in the address opens this mission directly.
+
 ## Changing the dialogue
 
 Every line is in [src/audio/lines.json](src/audio/lines.json): who says it, the Sinhala words and the English meaning. Editing the text changes the subtitles at once. To change the voice as well, either:
 
 - run `npm run assets:voices` (setup in [docs/ASSETS.md](docs/ASSETS.md)), which speaks only the lines that changed, or
 - put your own recording at `public/assets/voice/<id>.mp3`. Enemy shouts have one file per voice: `<id>_0.mp3`, `<id>_1.mp3`, `<id>_2.mp3`.
+
+Lips follow the loudness of each recording ([src/characters/mouth.ts](src/characters/mouth.ts)), so a new recording needs no extra work.
 
 Subtitles can be set to both languages, Sinhala only or English only in Settings.
 
@@ -106,6 +143,8 @@ On the laptop's built-in Intel graphics the same scene runs at about 8 fps on Hi
 
 Resolution drops automatically when the frame rate sags. Change the preset in Settings; it applies after a reload.
 
+Mission 3 on High: patrol 74 / 41, roadblock 73 / 55, after the ambush 58 / 51, driving 64 / 40, mountain road 73 / 47, sky fight 75 / 53.
+
 ## Checks
 
 | Command | What it does |
@@ -117,11 +156,15 @@ Resolution drops automatically when the frame rate sags. Change the preset in Se
 | `node scripts/features.mjs` | Pictures of the pistol, lying down, the animals and the tents, in `test-output/` |
 | `node scripts/ending.mjs [seconds ...]` | Pictures of the landing and every shot of the closing scene, in `test-output/` |
 | `node scripts/play.mjs [name ...]` | Browser play-tests (needs `npm run dev` and Chrome) |
+| `node scripts/lock.mjs` | Starts missions on the real page, with and without a click, and checks the mouse and full screen |
+| `node scripts/shot.mjs a=tools/face.html "b=tools/face.html?v=jeep"` | Close-ups of the faces (`?open=1` opens the mouths) and of the jeep with its crew, in `test-output/` |
 | `node scripts/prod.mjs` | Loads the production build and plays into the mission with real input |
 | `node scripts/m2.mjs name=stage:seconds ...` | Pictures of mission 2 from any stage, in `test-output/` |
+| `node scripts/m3.mjs name=stage:seconds,...` | Pictures of mission 3 from any stage, in `test-output/` |
+| `node scripts/shot.mjs a=tools/bikes.html?no=1` | One of the four motorcycles with its crew (`no=1` to `4`), in `test-output/` |
 | `node scripts/gait.mjs name [set=a] [set=b] [set=c]` | Film strips of walking, running, crouching and kneeling, with measured foot sliding, in `test-output/` |
 | `node scripts/moves.mjs` | Pictures of the same movements in the game |
-| `node scripts/perf-game.mjs [town] high` | Frame rate with the full game running (`town` for mission 2); run it alone |
+| `node scripts/perf-game.mjs [town or riders] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3); run it alone |
 
 ## Known limitations
 
@@ -129,7 +172,8 @@ Resolution drops automatically when the frame rate sags. Change the preset in Se
 - Voices are AI-generated Sinhala speech, not recorded actors. All of them are made from two male voices by changing pitch, pace and tone, and shouted lines sound calmer than a person would. The wording and pronunciation have not been checked by a Sinhala speaker.
 - The three teammates share one base model and the enemies share another, told apart by clothing, face covering, gear, weapon and size.
 - Hostiles notice you, not your squadmates, until fighting starts.
-- Voices of the driver and the doctor are made from the same two voices as the others.
+- Voices of the driver, the doctor and the SF Riders are made from the same two voices as the others.
+- Mission 3's motorcycles, buildings and wrecks are modelled in code, and riders are posed on their seats by code instead of motion capture. The crashes follow fixed paths, so they look the same every time.
 - Squadmates can be wounded but not killed, so the mission can always be finished.
 - Loading takes about 15 seconds, most of it preparing shaders so they do not stall play.
 - A single hitch of about 0.2 seconds can occur once per browser launch.
