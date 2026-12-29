@@ -1,11 +1,11 @@
-import * as T from 'three'; import { GRID, groundY, heights, slopeAt } from './terrainHeight'; import { CAMP, CAMP_R, HALF, LZ, WATER_Y, WORLD, dist2, pathDist, streamZ } from './layout'; import { fbm, smooth, clamp } from '../core/math'; import { uTime } from './shaders';
+import * as T from 'three'; import { GRID, groundY, heights, slopeAt } from './terrainHeight'; import { CAMP, CAMP_R, HALF, LZ, OUTPOST, WATER_Y, WORLD, dist2, pathDist, streamZ } from './layout'; import { fbm, smooth, clamp } from '../core/math'; import { uTime } from './shaders';
 const LAYERS = ['forest_leaves_03', 'brown_mud_leaves_01', 'muddy_tracks', 'mossy_rock'];
 async function arrayTex(map: string, srgb: boolean) { const S = 1024, data = new Uint8Array(S * S * 4 * LAYERS.length); const c = new OffscreenCanvas(S, S), x = c.getContext('2d', { willReadFrequently: true })!;
   const im = await Promise.all(LAYERS.map(async (l) => createImageBitmap(await (await fetch(`/assets/tex/${l}_${map}.webp`)).blob(), { colorSpaceConversion: 'none' }))); im.forEach((b, i) => { x.drawImage(b, 0, 0, S, S); data.set(x.getImageData(0, 0, S, S).data, i * S * S * 4); b.close(); });
   const t = new T.DataArrayTexture(data, S, S, LAYERS.length); t.format = T.RGBAFormat; t.wrapS = t.wrapT = T.RepeatWrapping; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; if (srgb) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t; }
 /** R mud path, G leaf-mud variation, B rock, A wetness */
 function maskTex() { const N = 512, d = new Uint8Array(N * N * 4); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = (i / (N - 1)) * WORLD - HALF, z = (j / (N - 1)) * WORLD - HALF; const e = (fbm(x * 0.4, z * 0.4, 2) - 0.5) * 2.2; const y = groundY(x, z), st = Math.abs(z - streamZ(x));
-    const p = Math.max(smooth(2.5, 0.9, pathDist(x, z) + e * 0.6), smooth(CAMP_R + 3, CAMP_R - 9, dist2(x, z, CAMP) + e * 4) * 0.92, smooth(16, 6, dist2(x, z, LZ) + e * 3) * 0.45); const k = Math.max(smooth(0.62, 1.05, slopeAt(x, z)), smooth(5.5, 2, st + e) * 0.55);
+    const p = Math.max(smooth(2.5, 0.9, pathDist(x, z) + e * 0.6), smooth(CAMP_R + 3, CAMP_R - 9, dist2(x, z, CAMP) + e * 4) * 0.92, smooth(16, 6, dist2(x, z, LZ) + e * 3) * 0.45, smooth(13, 6, dist2(x, z, OUTPOST) + e * 2) * 0.85); const k = Math.max(smooth(0.62, 1.05, slopeAt(x, z)), smooth(5.5, 2, st + e) * 0.55);
     d.set([p * 255, clamp(fbm(x * 0.08 + 9, z * 0.08, 3) * 2.2 - 0.6) * 255, k * 255, Math.max(smooth(WATER_Y + 1.1, WATER_Y + 0.1, y), p * 0.35) * 255], (j * N + i) * 4); }
   const t = new T.DataTexture(d, N, N); t.magFilter = t.minFilter = T.LinearFilter; t.needsUpdate = true; return t; }
 export async function buildTerrain() {

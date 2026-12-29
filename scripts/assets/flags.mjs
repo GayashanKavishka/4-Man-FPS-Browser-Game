@@ -1,0 +1,6 @@
+// node scripts/assets/flags.mjs : Sri Lankan flag and Air Force roundel (public domain, Wikimedia Commons) as small textures in public/assets/tex
+import sharp from 'sharp'; import { mkdir, writeFile, readFile } from 'node:fs/promises'; import { existsSync } from 'node:fs';
+const DIR = '.asset-cache/flag'; await mkdir(DIR, { recursive: true });
+for (const [out, title, w, h] of [['flag_lk', 'File:Flag of Sri Lanka.svg', 1024, 512], ['roundel_lk', 'File:Roundel of Sri Lanka.svg', 512, 512]]) {
+  const f = `${DIR}/${out}.svg`; if (!existsSync(f)) { const H = { headers: { 'user-agent': 'asset-downloader/1.0' } }; const q = await (await fetch('https://commons.wikimedia.org/w/api.php?' + new URLSearchParams({ action: 'query', titles: title, prop: 'imageinfo', iiprop: 'url|extmetadata', format: 'json' }), H)).json(); const i = Object.values(q.query.pages)[0].imageinfo[0]; if (i.extmetadata.LicenseShortName.value !== 'Public domain') throw new Error(title + ' is no longer public domain'); const r = await fetch(i.url, H); if (!r.ok) throw new Error(`${title}: ${r.status}`); await writeFile(f, await r.text()); }
+  await sharp(await readFile(f), { density: 200 }).resize(w, h, { fit: 'fill' }).webp({ quality: 90 }).toFile(`public/assets/tex/${out}.webp`); console.log(out); }

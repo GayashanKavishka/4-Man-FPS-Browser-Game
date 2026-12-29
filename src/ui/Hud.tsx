@@ -12,6 +12,6 @@ export function Hud({ game }: { game: Game }) { const s = useGame(); const gap =
     {now - s.hit.k < 280 && <div className="hit" key={'h' + s.hit.k} style={{ color: s.hit.kill ? '#e0563f' : s.hit.head ? '#f0d27a' : '#fff' }} />}
     {s.threatAngle !== null && !s.alarmed && s.detection > 0.05 && <div className="det" style={{ transform: `rotate(${deg(s.threatAngle)})`, ['--p' as string]: `${s.detection * 100}%`, ['--c' as string]: s.detection > 0.6 ? '#e0563f' : '#f0d27a' }}><i /></div>}
     <div className="hurt" style={{ opacity: Math.max((1 - s.health / 100) * 0.9, now - s.hurt < 250 ? 0.5 : 0) }} />{now - s.hurt < 900 && <div className="dir" key={'d' + s.hurt} style={{ transform: `rotate(${deg(s.hurtAngle)})` }}><i /></div>}
-    {s.prompt && <div className="pr">{s.prompt.text}<div><i style={{ width: `${s.prompt.progress * 100}%` }} /></div></div>}
-    <div className={'hp' + (low ? ' low' : '')}><span>{RANKED[PLAYER]}{s.crouched ? ', crouched' : ''}</span><div className="r"><i style={{ width: `${s.health}%` }} /></div></div>
-    <div className="vit"><div className={'ammo' + (s.ammo <= 8 ? ' low' : '')}>{s.ammo}<small>{s.reserve}</small></div><div className="n">{s.reloading ? 'Reloading' : s.ammo === 0 ? 'Press R to reload' : 'Carbine, automatic'}</div></div></>; }
+    {s.prompt && <div className="pr">{s.prompt.text}{s.prompt.progress >= 0 && <div><i style={{ width: `${s.prompt.progress * 100}%` }} /></div>}</div>}
+    <div className={'hp' + (low ? ' low' : '')}><span>{RANKED[PLAYER]}{s.prone ? ', lying down' : s.crouched ? ', crouched' : ''}</span><div className="r"><i style={{ width: `${s.health}%` }} /></div></div>
+    <div className="vit"><div className={'ammo' + (s.ammo <= (s.gun === 'pistol' ? 4 : 8) ? ' low' : '')}>{s.ammo}<small>{s.reserve}</small></div><div className="n">{s.reloading ? 'Reloading' : s.ammo === 0 ? 'Press R to reload' : s.gun === 'pistol' ? 'Pistol, silenced' : 'Carbine, automatic'}</div></div></>; }

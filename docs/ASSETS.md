@@ -1,6 +1,6 @@
 # Assets and licences
 
-Everything downloaded is CC0 (public domain dedication). `npm run assets:download` fetches the originals into `.asset-cache/` (not shipped) and `npm run assets:build` writes the optimised versions to `public/assets/`.
+Downloaded assets are free to use; the licence of each is listed below, and most are CC0 (public domain dedication). `npm run assets:download` fetches the originals into `.asset-cache/` (not shipped) and `npm run assets:build` writes the optimised versions to `public/assets/`.
 
 ## AI disclosure
 
@@ -23,6 +23,8 @@ Some stores, Steam among them, require AI content to be disclosed.
 | Sky light: `rainforest_trail` | [Poly Haven](https://polyhaven.com/hdris) | CC0 | None |
 | Gunshots (all weapons) | ["Gunshots 8.ogg"](https://commons.wikimedia.org/wiki/File:Gunshots_8.ogg) by aradlaw, from PDsounds.org, via Wikimedia Commons | Public domain | Cut into 8 single shots, peak-normalised (`npm run assets:sfx`); each weapon pitches and filters them differently in the game |
 | Voices of the team and enemies | Generated with [SinhalaVITS-TTS-M1](https://huggingface.co/dialoglk/SinhalaVITS-TTS-M1) and [M2](https://huggingface.co/dialoglk/SinhalaVITS-TTS-M2) (Dialog and University of Moratuwa) | MPL-2.0 (models; they are not shipped) | Pitch and pace changed per character, trimmed, loudness-normalised, MP3; radio effect added in the game |
+| Sri Lankan flag (uniforms, helicopter) | ["Flag of Sri Lanka.svg"](https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg), Wikimedia Commons | Public domain | Resized (`node scripts/assets/flags.mjs`) |
+| Sri Lanka Air Force roundel (helicopter) | ["Roundel of Sri Lanka.svg"](https://commons.wikimedia.org/wiki/File:Roundel_of_Sri_Lanka.svg), Wikimedia Commons | Public domain | Resized |
 | Sinhala subtitle font: Noto Sans Sinhala | npm package `@fontsource/noto-sans-sinhala` | SIL Open Font License | None |
 
 ## Making the voices again
@@ -38,7 +40,7 @@ Checkpoints are loaded in PyTorch's weights-only mode, so they cannot run code. 
 
 ## Made in code for this project
 
-Face coverings, ammunition rigs, bandoliers and satchels of the enemies (a fictional group: no flags, slogans or symbols), the helicopter (a fictional type without markings) and its sound, canopy trees, palms, banana plants, vines, grass, water, camp buildings, ruins, all rifles, packs and gear, first-person arms, effects, and every sound except the gunshots and voices.
+The menu theme, an original piece written as code in `scripts/assets/theme.ts` and rendered with `npm run assets:music`. Face coverings, ammunition rigs, bandoliers and satchels of the enemies (a fictional group: no flags, slogans or symbols), the helicopter (a fictional type, carrying the flag, roundel and name of the Sri Lanka Air Force) and its sound, canopy trees, palms, banana plants, vines, grass, water, the deer and hares, camp buildings, tents, ruins, the pistol and its sound, all rifles, packs and gear, first-person arms, effects, and every sound except the gunshots and voices.
 
 ## Placeholders to replace
 

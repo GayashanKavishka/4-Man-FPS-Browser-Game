@@ -7,6 +7,10 @@ export const RIGHT_ROUTE: V2[] = [[24, -40], [36, -50], [38, -64], [28, -74]];
 export const EXFIL_ROUTE: V2[] = [[26, -80], [46, -82], [64, -74], [80, -60], [92, -44]];
 export const ALL_PATHS = [PATH, LEFT_ROUTE, RIGHT_ROUTE, EXFIL_ROUTE];
 export const SPAWN: V2 = [2, 115], RUINS: V2 = [-3, 25], OVERLOOK: V2 = [23, -39], CAMP: V2 = [0, -80], LZ: V2 = [94, -42], HUT: V2 = [-4, -93]; /** Log cover around the landing ground: west, south-west, north-west, north, south. */ export const LZ_COVER: V2[] = [[82.6, -41], [86, -33.4], [85, -49.8], [93.8, -54], [96.8, -30.4]];
+/** The small camp at the old storehouse, its fire, and the place on the trail where the team takes cover before attacking it. */ export const OUTPOST: V2 = [-3, 18], OUTPOST_FIRE: V2 = [-2.5, 17.5], HIDE: V2 = [-21.5, 23.1];
+/** A spot at HIDE: metres to the right (+) or left of the trail, and metres back from the logs. */ export const hideSpot = (side: number, back: number): V2 => [HIDE[0] + 0.54 * side - 0.84 * back, HIDE[1] + 0.84 * side + 0.54 * back];
+/** Where the men lie in wait in the opening scene; bushes are planted around the last two. */ export const AMBUSHERS = { Lalith: [2.6, 98.3], Galta: [2.5, 105], Hakka: [-2.3, 100.8], Saradiyal: [-9.6, 101.6] } as const satisfies Record<string, V2>;
+/** Closed tents in the main camp: x, z, turn. */ export const TENTS: [number, number, number][] = [[-5.2, -61.8, 0.5], [9.2, -59.4, -0.9], [5.4, -78.4, 1.2], [-8.8, -79.8, -0.4], [-22.2, -66.8, 0.9]];
 export const CAMP_R = 29; export const CAMP_H = 1.2; export const WATER_Y = -1.55;
 export const streamZ = (x: number) => 40 + 9 * Math.sin(x * 0.035 + 0.6) + 3 * Math.sin(x * 0.09);
 export function segDist(x: number, z: number, pts: readonly V2[]) { let m = 1e9; for (let i = 1; i < pts.length; i++) { const [ax, az] = pts[i - 1], [bx, bz] = pts[i]; const dx = bx - ax, dz = bz - az; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); m = Math.min(m, Math.hypot(x - ax - dx * t, z - az - dz * t)); } return m; }

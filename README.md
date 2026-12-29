@@ -26,22 +26,35 @@ Open http://localhost:5188 and choose **Start mission**. For a production build:
 |---|---|
 | W A S D, mouse | Move, look |
 | Left / right mouse | Fire / aim |
+| 1 / 2, or Q | Rifle / silenced pistol |
 | R | Reload |
 | Shift | Sprint |
 | Ctrl or C | Crouch (C toggles) |
+| Z | Lie down, on level open ground only (Z, C or sprint to get up) |
 | Space | Jump |
-| E (hold) | Interact |
+| E (hold) | Take the documents, disable the radio, search bodies for ammunition (once each) |
+| F | Get in the helicopter, at its open door |
 | Esc | Pause |
 
 Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere, crouch with C.
 
 ## The mission
 
-Insertion, jungle trek, patrol, overlook, camp, recover the records, extraction, hold the landing zone, get in the helicopter. Each stage is a checkpoint. At the camp the captain leads you round the quiet left side, then covers you while you go to the hut. If you head for the right side instead, he follows your choice: quicker and louder. If shooting starts, he pushes towards the hut. Disabling the radio in the hut prevents reinforcements.
+Insertion, jungle trek, two guards at the stream, a small camp at the old storehouse, two more guards, the ridge above the main camp, the main camp, recover the records, extraction, hold the landing zone, get in the helicopter. Each stage is a checkpoint. The guards before each camp and everyone in the small camp must be taken down before the team moves on. Before each camp the team gets behind cover and Captain Lalith explains the plan: until he has finished (Space skips) nobody can fire and no enemy notices you. At the camp the captain leads you round the quiet left side, then covers you while you go to the hut. If you head for the right side instead, he follows your choice: quicker and louder. If shooting starts, he pushes towards the hut. Disabling the radio in the hut prevents reinforcements.
+
+An enemy who fires from more than 25 m away, or from behind leaves, gets a red outline while he is shooting. It does not show through walls or tree trunks.
+
+### Going quietly
+
+The pistol is silenced: enemies do not hear it beyond a few metres, and one hit in the head or body kills an ordinary man who has not noticed you. A dead man in plain view gives you away: whoever sees the body shouts, and every man nearby hunts for you for about 45 seconds. They guess your direction from the shot, so move away after a kill. If they find nothing they walk back to their posts. At the small camp the team stays in cover while you hold the pistol, and attacks once somebody notices or you take out the rifle. The five closed tents in the main camp block both sight and bullets.
+
+Spotted deer and hares live beside the trail. They run from people and gunfire and never affect the mission.
 
 ### The ending
 
-At the landing zone Captain Lalith calls the helicopter. You hold the clearing for 90 seconds against attacks from the west, north and south, then run to the open door. The closing scene is played live in the game, not as a video, and Space skips it. Timing, flight path and camera shots are in [src/mission/Extraction.ts](src/mission/Extraction.ts); the attacks are the `WAVES` list in [src/mission/Mission.ts](src/mission/Mission.ts).
+The mission opens with a live scene of about 40 seconds: two relaxed guards on patrol, two shots, then the four men rise from the bushes and step out from behind trees, and Captain Lalith's briefing. Space skips all of it. The main menu shows the four men and plays the theme music, which starts at the first click or key press because browsers do not allow sound before that. Settings has a switch for the menu music.
+
+At the landing zone Captain Lalith calls the helicopter. You hold the clearing for 90 seconds against attacks from the west, north and south, then run to the open door and press F. The closing scene is played live in the game, not as a video, and Space skips it. Timing, flight path and camera shots are in [src/mission/Extraction.ts](src/mission/Extraction.ts); the attacks are the `WAVES` list in [src/mission/Mission.ts](src/mission/Mission.ts).
 
 ## Changing the dialogue
 
@@ -73,6 +86,10 @@ Resolution drops automatically when the frame rate sags. Change the preset in Se
 | Command | What it does |
 |---|---|
 | `npm run check` | Type-check, unit tests and production build |
+| `node scripts/opening.mjs [seconds ...]` | Pictures of the menu and the opening scene, in `test-output/` |
+| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server) |
+| `node scripts/camps.mjs` | Pictures of the small camp and both briefings, in `test-output/` |
+| `node scripts/features.mjs` | Pictures of the pistol, lying down, the animals and the tents, in `test-output/` |
 | `node scripts/ending.mjs [seconds ...]` | Pictures of the landing and every shot of the closing scene, in `test-output/` |
 | `node scripts/play.mjs [name ...]` | Browser play-tests (needs `npm run dev` and Chrome) |
 | `node scripts/prod.mjs` | Loads the production build and plays into the mission with real input |
@@ -81,7 +98,7 @@ Resolution drops automatically when the frame rate sags. Change the preset in Se
 ## Known limitations
 
 - Gunshots come from one public-domain recording, varied per weapon. Footsteps, impacts and ambience are still synthesised. See [docs/ASSETS.md](docs/ASSETS.md).
-- Voices are AI-generated Sinhala speech, not recorded actors. All eight voices are made from two male voices by changing pitch, pace and tone, and shouted lines sound calmer than a person would. The wording and pronunciation have not been checked by a Sinhala speaker.
+- Voices are AI-generated Sinhala speech, not recorded actors. All of them are made from two male voices by changing pitch, pace and tone, and shouted lines sound calmer than a person would. The wording and pronunciation have not been checked by a Sinhala speaker.
 - The three teammates share one base model and the enemies share another, told apart by clothing, face covering, gear, weapon and size.
 - Hostiles notice you, not your squadmates, until fighting starts.
 - Squadmates can be wounded but not killed, so the mission can always be finished.

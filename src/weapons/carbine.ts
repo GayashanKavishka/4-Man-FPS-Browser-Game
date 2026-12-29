@@ -7,19 +7,19 @@ export interface Rifle { root: T.Group; mag: T.Group; bolt: T.Group; muzzle: T.O
 
 type P = [number, number];
 /** Side profile (forward, up) extruded across the width, with bevelled edges. */
-function prof(pts: P[], w: number, bevel = 0.002, y = 0, f = 0): T.BufferGeometry {
+export function prof(pts: P[], w: number, bevel = 0.002, y = 0, f = 0): T.BufferGeometry {
   const s = new T.Shape(pts.map(([a, b]) => new T.Vector2(a + f, b + y)));
   const d = Math.max(0.0005, w - bevel * 2);
   const g = new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelOffset: -bevel, bevelSegments: 2, curveSegments: 8 });
   g.translate(0, 0, -d / 2); g.rotateY(Math.PI / 2); return g;
 }
-const box = (f0: number, f1: number, y0: number, y1: number, w: number, b = 0.0015, x = 0) => prof([[f0, y0], [f1, y0], [f1, y1], [f0, y1]], w, b).translate(x, 0, 0);
+export const box = (f0: number, f1: number, y0: number, y1: number, w: number, b = 0.0015, x = 0) => prof([[f0, y0], [f1, y0], [f1, y1], [f0, y1]], w, b).translate(x, 0, 0);
 /** Lathe along the barrel axis from [forward, radius] pairs. */
-function lathe(pts: P[], y: number, seg = 20, x = 0): T.BufferGeometry {
+export function lathe(pts: P[], y: number, seg = 20, x = 0): T.BufferGeometry {
   const g = new T.LatheGeometry(pts.map(([f, r]) => new T.Vector2(r, f)), seg); g.rotateX(-Math.PI / 2); return g.translate(x, y, 0);
 }
-const pin = (f: number, y: number, r: number, w: number) => new T.CylinderGeometry(r, r, w, 14).rotateZ(Math.PI / 2).translate(0, y, -f);
-const merge = (g: T.BufferGeometry[]) => { const m = mergeGeometries(g.map((x) => { return toCreasedNormals(x.index ? x.toNonIndexed() : x, 0.62); }))!; return boxUV(m); };
+export const pin = (f: number, y: number, r: number, w: number) => new T.CylinderGeometry(r, r, w, 14).rotateZ(Math.PI / 2).translate(0, y, -f);
+export const merge = (g: T.BufferGeometry[]) => { const m = mergeGeometries(g.map((x) => { return toCreasedNormals(x.index ? x.toNonIndexed() : x, 0.62); }))!; return boxUV(m); };
 /** Triplanar-style UVs so the grain texture has a constant real-world density. */
 function boxUV(g: T.BufferGeometry) {
   const p = g.attributes.position, n = g.attributes.normal, uv = new Float32Array(p.count * 2);
@@ -37,7 +37,7 @@ function noiseTex(draw: (v: number, x: number, y: number) => number, srgb = fals
   for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(255,255,255,${r() * 0.16})`; x.lineWidth = 0.6; x.beginPath(); const a = r() * N, b = r() * N; x.moveTo(a, b); x.lineTo(a + (r() - 0.5) * 60, b + (r() - 0.5) * 22); x.stroke(); }
   const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; if (srgb) t.colorSpace = T.SRGBColorSpace; return t;
 }
-function materials() {
+export function materials() {
   if (mats) return mats;
   const grain = noiseTex((v) => 0.45 + v * 0.5), fine = noiseTex((v) => 0.62 + v * 0.24);
   mats = {

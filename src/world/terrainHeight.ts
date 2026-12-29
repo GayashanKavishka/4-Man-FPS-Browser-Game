@@ -1,5 +1,5 @@
 import { fbm, lerp, smooth, clamp } from '../core/math';
-import { CAMP, CAMP_H, CAMP_R, HALF, LZ, OVERLOOK, RUINS, SPAWN, WORLD, dist2, pathDist, streamZ } from './layout';
+import { CAMP, CAMP_H, CAMP_R, HALF, LZ, OUTPOST, OVERLOOK, RUINS, SPAWN, WORLD, dist2, pathDist, streamZ } from './layout';
 /** Analytic terrain height; everything else samples the baked grid below so visuals, physics and AI agree. */
 export function rawHeight(x: number, z: number) {
   const low = (fbm(x * 0.011 + 40, z * 0.011 + 12, 3) - 0.5) * 13 + 3.0; const od = dist2(x, z, OVERLOOK);
@@ -8,7 +8,7 @@ export function rawHeight(x: number, z: number) {
   h = lerp(h, base - 0.15, smooth(6.5, 1.2, pd) * 0.85);
   h = lerp(h, CAMP_H, smooth(CAMP_R + 17, CAMP_R - 2, dist2(x, z, CAMP)));
   h = lerp(h, 3.0, smooth(20, 9, dist2(x, z, LZ))); h = lerp(h, base, smooth(12, 5, dist2(x, z, SPAWN)) * 0.8); h = lerp(h, 2.6, smooth(13, 6, dist2(x, z, RUINS)));
-  const sd = Math.abs(z - streamZ(x)); h = lerp(h, -2.15 + fbm(x * 0.3, z * 0.3, 2) * 0.5, smooth(9.5, 2.2, sd));
+  h = lerp(h, 2.8, smooth(16, 10, dist2(x, z, OUTPOST)) * 0.9); const sd = Math.abs(z - streamZ(x)); h = lerp(h, -2.15 + fbm(x * 0.3, z * 0.3, 2) * 0.5, smooth(9.5, 2.2, sd));
   h += (fbm(x * 0.35, z * 0.35, 2) - 0.5) * 0.28 * smooth(0.6, 3, pd);
   return h + smooth(112, 148, Math.max(Math.abs(x), Math.abs(z))) * 17;
 }

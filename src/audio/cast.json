@@ -5,7 +5,9 @@
     "Hakka": { "engine": "m2", "pitch": 0.98, "speed": 1.02 },
     "Galta": { "engine": "m1", "pitch": 0.86, "speed": 1.05 },
     "Saradiyal": { "engine": "m2", "pitch": 1.13, "speed": 1.08 },
-    "Pilot": { "engine": "m2", "pitch": 0.91, "speed": 1.1 }
+    "Pilot": { "engine": "m2", "pitch": 0.91, "speed": 1.1 },
+    "GuardA": { "engine": "m1", "pitch": 1.08, "speed": 1.0, "muffle": true },
+    "GuardB": { "engine": "m2", "pitch": 0.88, "speed": 1.0, "muffle": true }
   },
   "hostiles": [
     { "engine": "m2", "pitch": 0.86, "speed": 1.15, "muffle": true },
