@@ -1,12 +1,13 @@
 /** Mission 4, stage by stage. Pure data, like stages3.ts. Scenes end by themselves; the others end when `done` says so. */
-export type Stage4Id = 'brief' | 'boats' | 'board' | 'deck' | 'hold' | 'aft' | 'engine' | 'bridge' | 'escape' | 'leave' | 'ring' | 'swarm' | 'raid' | 'sunk';
+export type Stage4Id = 'brief' | 'boats' | 'blast' | 'board' | 'deck' | 'hold' | 'aft' | 'engine' | 'bridge' | 'escape' | 'leave' | 'ring' | 'swarm' | 'raid' | 'sunk';
 export interface Facts4 { /** enemy boats still afloat or still to come */ boats: number; /** hostiles of the current fight still alive or still to come */ foes: number; /** charges set */ charges: number; /** back in our boat */ aboard: boolean; /** small boats of the second fight still afloat */ near: number; /** what is left of the enemy helicopter, in percent */ heli: number; /** seconds in this stage */ t: number }
 export interface Stage4 { objective: string; detail: string; next: Stage4Id | null; scene?: boolean; done: (f: Facts4) => boolean }
 /** Seconds between the last charge and the explosion. */ export const FUSE = 90;
 const never = () => false;
 export const STAGES4: Record<Stage4Id, Stage4> = {
   brief: { objective: 'Across the sea', detail: '', next: 'boats', scene: true, done: never },
-  boats: { objective: 'Sink the enemy boats', detail: 'Shoot the men or the engines. Shoot down rockets. C to duck.', next: 'board', done: (f) => f.boats === 0 },
+  boats: { objective: 'Sink the enemy boats', detail: 'Shoot the men or the engines. Shoot down rockets. C to duck.', next: 'blast', done: (f) => f.boats === 0 },
+  blast: { objective: 'The gunboat goes up', detail: '', next: 'board', scene: true, done: never },
   board: { objective: 'Board the ship', detail: '', next: 'deck', scene: true, done: never },
   deck: { objective: 'Clear the main deck', detail: 'Fight forward from crate to crate', next: 'hold', done: (f) => f.foes === 0 && f.t > 6 },
   hold: { objective: 'Go down into the hold', detail: 'Clear it, then set the first charge beside the weapons', next: 'aft', done: (f) => f.foes === 0 && f.charges >= 1 },

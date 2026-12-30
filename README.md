@@ -123,7 +123,7 @@ In development, `?m=3` in the address opens this mission directly.
 A ship in the middle of the sea supplies the enemy with weapons. All four men cross the water in one small boat to sink it.
 
 1. **Across the sea**: a scene in the boat. Lalith explains the job, until Hakka sees enemy boats ahead.
-2. **Boat fight**: you are on the machine gun in the bow while Lalith steers. Five boats come in three groups: two, two, and a gunboat with rockets. Shoot the men or the engine, shoot rockets out of the air, duck with C. The boat has its own health bar, and the mission fails when it is empty.
+2. **Boat fight**: you are on the machine gun in the bow while Lalith steers. Five boats come in three groups: two, two, and a gunboat with rockets. Shoot the men or the engine, shoot rockets out of the air, duck with C. The gunboat comes last. It is beaten when its health bar is empty; if its whole crew falls first, its fuel catches fire and burns the rest of the bar down. Either way a short scene shows it blow up and sink. Your boat has its own health bar, and the mission fails when it is empty.
 3. **Boarding**: a scene in which the team climbs the ship's ladder.
    You carry **three grenades** for the whole ship (T). One can hit several men standing together: it reaches 8 metres, and crates and walls stop nearly half of it. It also hurts you if you stand too close.
 4. **Main deck**, then the **hold** below it, where you set the first charge beside the weapons.
