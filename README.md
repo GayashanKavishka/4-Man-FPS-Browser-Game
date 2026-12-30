@@ -1,6 +1,6 @@
 # 4-MAN
 
-A first-person shooter for the browser with five missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, then with the SF Riders, on motorcycles through a mountain jungle, then with the whole team again, over the open sea onto a weapons ship. In the fifth mission you are Captain Lalith himself, a prisoner with nothing but a knife. The dialogue is in Sinhala, with Sinhala and English subtitles.
+A first-person shooter for the browser with six missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, then with the SF Riders, on motorcycles through a mountain jungle, then with the whole team again, over the open sea onto a weapons ship. In the fifth mission you are Captain Lalith himself, a prisoner with nothing but a knife. The sixth begins as Sergeant Hakka with a sniper rifle and goes on as Saradiyal; its second half changes between Saradiyal and Lalith, up to General Anil's missile. The dialogue is in Sinhala, with Sinhala and English subtitles.
 
 | Team | Role |
 |---|---|
@@ -40,6 +40,7 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
 | R (on the motorcycle) | Put it back on the road |
 | F, Q, G (mission 5) | Take a guard down from behind; listen through the walls; drag a body. See [Mission 5](#mission-5-the-captive) |
+| Right button, wheel or Q, Shift (sniper rifle, mission 6) | Telescope, 5x or 10x, hold your breath |
 | Esc | Pause |
 
 Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
@@ -48,7 +49,7 @@ Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks t
 
 **Continue** appears when there is a saved checkpoint. **New game** starts Mission 1. **Missions** starts any mission directly; all are always open. After Missions 1 and 2 the results screen counts down 12 seconds, then the next mission loads, shows its briefing and starts by itself. The browser hands over the mouse only after a click, so click once during the opening scene; if you don't, the game waits when the scene ends.
 
-Every checkpoint is saved in the browser's local storage, one save at a time. It stays on that browser and computer, and clearing the site's data removes it. Only one mission's map is loaded at a time, so changing mission reloads the page and shows a briefing. The code is in [src/state/save.ts](src/state/save.ts).
+Every checkpoint is saved in the browser's local storage, one save at a time. It stays on that browser and computer, and clearing the site's data removes it. Only one mission's map is loaded at a time, so changing mission reloads the page and shows a briefing (except in the middle of Mission 6). The code is in [src/state/save.ts](src/state/save.ts).
 
 ## Mission 1: Silent Arrival
 
@@ -162,7 +163,7 @@ You are Captain Lalith, held by General Anil in a building of fourteen rooms. Yo
 3. **The secret meeting**: in the north corridor Lalith hears General Anil and two advisers at the archive door. They plan to test a new missile on Colombo.
 4. **The radio room**: tune the radio with A and D and hold the clear signal. He says where he is and warns the camp about Colombo, but only noise comes back and then the signal breaks. He cannot know whether anybody heard him.
 5. **The main door**: release it in the security room, which also turns the cameras off.
-6. **The way out**: through the entrance hall. The closing scene follows, and the mission counts as passed. A last look at Anil, and at the camp's radio room when Lalith's call came in, points to the final mission, which is not built yet.
+6. **The way out**: through the entrance hall. The closing scene follows, and the mission counts as passed. A last look at Anil, and at the camp's radio room when Lalith's call came in, points to Mission 6.
 
 How the guards notice you:
 
@@ -188,6 +189,51 @@ Progress is saved at every part and shortly after each guard you take down, once
 | How fast guards notice you (`indoors`) | [src/ai/Enemies.ts](src/ai/Enemies.ts) |
 
 In development, `?m=5` in the address opens this mission directly.
+
+## Mission 6: Before Midnight
+
+The finale. It has two maps, which are missions 6 and 7 in the code: the prison and its road, then the launch site. The game goes from one to the other by itself, without results or a loading screen in between, and the statistics count on: after the explosion the screen stays black for a few seconds with some words and the music, while the second map opens inside the same page ([src/ui/Bridge.tsx](src/ui/Bridge.tsx), where the words can be changed).
+
+1. **The dark screen**, with a few words and the music of the last mission. Then **the hill** (scene): Hakka calls the camp from the jungle, Galta, Hakka and Saradiyal come through the jungle, and Hakka studies the camp around the prison with binoculars.
+2. **Sniping**, as Hakka: nine men, two of them on towers. A man who sees or hears another one fall raises the alarm after a moment, and the attempt is over. Aim at a man and the telescope tells how many others would notice. Wait until they part. A red ! means someone has noticed: he can still be stopped before the siren. The two at the main door never part, so shoot them quickly, one after the other. Checkpoints after three and six men.
+3. **The prison**, as Saradiyal: place a charge on the main door, fight through three groups of men and find the cell at the end of the corridor.
+4. **Together again** (scene): the captain tells who General Anil is, and a wounded man tells about the missile.
+5. **The jeep** behind the prison, then the chase, from the back of the jeep: bikes, a truck with a health bar whose crew fires rockets (duck with C, or shoot the rockets down), and an armoured car that only rockets hurt.
+6. **Hakka** (scene), when the armoured car has a quarter of its health left.
+
+| Part | Code |
+|---|---|
+| Order of the stages | [src/mission/stages6.ts](src/mission/stages6.ts) |
+| Scenes, the fight inside, what can be used | [src/mission/Mission6.ts](src/mission/Mission6.ts) |
+| The nine men of the camp (`MEN6`), who notices what (`WATCH`) | [src/mission/Overwatch.ts](src/mission/Overwatch.ts) |
+| Bikes, truck, armoured car, rockets and their strength (`PURSUIT`) | [src/mission/Pursuit.ts](src/mission/Pursuit.ts) |
+| Plan and look of the camp | [src/world/compound.ts](src/world/compound.ts), [src/world/compoundBuild.ts](src/world/compoundBuild.ts) |
+
+In development, `?m=6` in the address opens this mission directly.
+
+### Mission 6, the launch site
+
+It ends without saying what became of Lalith and Anil, and with a joke in the style of film credits; the closing scenes after that are not built yet.
+
+1. **The last road** (scene): the three in the jeep see the missile on the far hill, and a rocket hits them.
+2. **Three posts**, as Saradiyal: the ambush, the roadblock and the depot, each with several groups of men. Lalith leads.
+3. **The armoured gunner** (scene, then a fight with a health bar): Lalith goes on alone; Saradiyal and Galta stay. Concrete slabs stop his bullets, but he walks towards you. He cannot shoot while he puts in a new belt. The game does not say where he can be hurt. (Spoiler: only his legs have no steel.) Three boxes of ammunition stand in the yard, and there is a checkpoint at half his health.
+4. **The way up**, as Lalith, alone, and **General Anil** (scene).
+5. **The motorcycle**: Anil waits for the barrier at the bridge. Stop his men, then shoot his tyre before he is across. Once his men are down the barrier opens within seconds.
+6. **The bridge** (scene), then fists: left button hits, right button guards, a guard at the last moment stuns him. A guard does not stop a blow with both arms; step back.
+7. **The control room**: the second fight. Halfway through he starts the missile, and a clock of 80 seconds runs. Then the lever, and what follows.
+
+| Part | Code |
+|---|---|
+| Order of the stages | [src/mission/stages7.ts](src/mission/stages7.ts) |
+| Scenes, where the men stand (`POSTED`), the clocks (`OPEN`, `FLY`) | [src/mission/Mission7.ts](src/mission/Mission7.ts) |
+| The armoured gunner (`GIANT`: health, belt, damage, speed) and Galta beside you | [src/mission/Juggernaut.ts](src/mission/Juggernaut.ts) |
+| The fist fights (`BLOWS`, `HITS`) | [src/mission/Brawl.ts](src/mission/Brawl.ts); the player's arms and his blows as key frames (`MOVES`): [src/player/fists.ts](src/player/fists.ts) |
+| Anil's motorcycle | [src/mission/Runaway.ts](src/mission/Runaway.ts) |
+| The explosion, the barrier, the army | [src/mission/Siege.ts](src/mission/Siege.ts) |
+| Plan and look of the map | [src/world/launch.ts](src/world/launch.ts), [src/world/launchBuild.ts](src/world/launchBuild.ts) |
+
+In development, `?m=7` in the address opens it directly.
 
 ## Changing the characters
 
@@ -230,6 +276,8 @@ Mission 3 on High: patrol 74 / 41, enemy camp 73 / 55, after the ambush 58 / 51,
 
 Mission 4 on High: boat fight 107 / 82, surrounded 82 / 59, helicopter 76 / 62, main deck 65 / 37, bow 59 / 21, hold 91 / 59, after deck 99 / 77, engine room 101 / 73, bridge 85 / 48.
 
+Mission 6 on High (average / slowest 1%): hill 81 / 68, camp 98 / 85, inside 93 / 68, behind the prison 87 / 71, chase 75 / 61, armoured car 79 / 62. Launch site: the three posts, in the middle of the fight, 50 / 25; gunner 79 / 62, hill 75 / 55, bridge 86 / 68, control room 91 / 63.
+
 Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hall 79 / 49, depot 84 / 60.
 
 ## Checks
@@ -238,7 +286,7 @@ Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hal
 |---|---|
 | `npm run check` | Type-check, unit tests and production build |
 | `node scripts/opening.mjs [seconds ...]` | Pictures of the menu and the opening scene, in `test-output/` |
-| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server). With `-- tease` it renders the music of Mission 5 from `scripts/assets/tease.ts` instead |
+| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server). With `-- tease` it renders the music of Missions 5 and 6 from `scripts/assets/tease.ts` instead |
 | `node scripts/camps.mjs` | Pictures of the small camp and both briefings, in `test-output/` |
 | `node scripts/features.mjs` | Pictures of the pistol, lying down, the animals and the tents, in `test-output/` |
 | `node scripts/ending.mjs [seconds ...]` | Pictures of the landing and every shot of the closing scene, in `test-output/` |
@@ -251,7 +299,7 @@ Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hal
 | `node scripts/shot.mjs a=tools/bikes.html?no=1` | One of the four motorcycles with its crew (`no=1` to `4`), in `test-output/` |
 | `node scripts/gait.mjs name [set=a] [set=b] [set=c]` | Film strips of walking, running, crouching and kneeling, with measured foot sliding, in `test-output/` |
 | `node scripts/moves.mjs` | Pictures of the same movements in the game |
-| `node scripts/perf-game.mjs [town, riders, ship or jail] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4, `jail` for mission 5); run it alone |
+| `node scripts/perf-game.mjs [town, riders, ship, jail, last or zero] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4, `jail` for mission 5, `last` for mission 6, `zero` for its launch site); run it alone |
 
 ## Known limitations
 

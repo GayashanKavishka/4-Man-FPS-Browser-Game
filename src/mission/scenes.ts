@@ -1,5 +1,7 @@
-import * as T from 'three'; import { MissionBase } from './base'; import { dismount } from './seat'; import type { Soldier } from '../characters/Soldier'; import { groundY } from '../world/terrainHeight'; import type { V2 } from '../world/layout'; import { G, setG } from '../state/store'; import type { LineId } from '../audio/lines';
+import * as T from 'three'; import { MissionBase } from './base'; import { dismount } from './seat'; import type { Soldier } from '../characters/Soldier'; import { groundY } from '../world/terrainHeight'; import type { V2 } from '../world/layout'; import { G, setG } from '../state/store'; import { clamp, lerp } from '../core/math'; import type { LineId } from '../audio/lines';
 export type P3 = T.Vector3 | [number, number, number]; export interface Scene { t: number; min: number; max: number; shot: (t: number) => void; done: () => void }
+/** A way on the floor: the place `d` metres along it, and the way he looks there. */
+export function way(p: V2[], d: number): { at: V2; yaw: number; end: boolean } { let i = 0; for (; i < p.length - 1; i++) { const l = Math.hypot(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]); if (d <= l || i === p.length - 2) { const k = clamp(d / l); return { at: [lerp(p[i][0], p[i + 1][0], k), lerp(p[i][1], p[i + 1][1], k)], yaw: Math.atan2(p[i + 1][0] - p[i][0], p[i + 1][1] - p[i][1]), end: d >= l }; } d -= l; } return { at: p[0], yaw: 0, end: true }; }
 /** A mission with acted scenes: spoken lines, a camera placed for every picture, and Space to skip. */
 export abstract class SceneMission extends MissionBase { protected scene: Scene | null = null; protected beat = -1;
   /** Plays a scene until its lines are spoken (at least `min`, at most `max` seconds). */

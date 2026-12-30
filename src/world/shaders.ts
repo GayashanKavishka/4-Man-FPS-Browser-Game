@@ -1,9 +1,9 @@
 import * as T from 'three';
-import { LEVEL } from '../state/save'; /** Morning in the jungle, late afternoon in the town. */ const EVENING = LEVEL === 2, IRON = LEVEL === 3, SEA = LEVEL === 4 || LEVEL === 5; /** mission 5: night inside a building, and one scene by day at sea */ const NIGHT = LEVEL === 5; /* a low sun behind the mountain mist */
-export const SUN_DIR = (SEA ? new T.Vector3(0.62, 0.44, -0.5) : IRON ? new T.Vector3(0.62, 0.52, 0.4) : EVENING ? new T.Vector3(-0.72, 0.5, 0.36) : new T.Vector3(-0.42, 0.66, -0.58)).normalize();
+import { LEVEL } from '../state/save'; /** Morning in the jungle, late afternoon in the town. */ const EVENING = LEVEL === 2 || LEVEL === 6, IRON = LEVEL === 3, SEA = LEVEL === 4 || LEVEL === 5; /** mission 5: night inside a building, and one scene by day at sea */ const NIGHT = LEVEL === 5; /* a low sun behind the mountain mist */
+export const SUN_DIR = (LEVEL === 7 ? new T.Vector3(-0.78, 0.3, 0.32) : LEVEL === 6 ? new T.Vector3(0.5, 0.42, 0.62) : SEA ? new T.Vector3(0.62, 0.44, -0.5) : IRON ? new T.Vector3(0.62, 0.52, 0.4) : EVENING ? new T.Vector3(-0.72, 0.5, 0.36) : new T.Vector3(-0.42, 0.66, -0.58)).normalize();
 export const uTime = { value: 0 }; /** Helicopter downwash: x, z, strength. */ export const uWash = { value: new T.Vector3() };
 /** A man moving in a bush: x, z, strength. */ export const uRustle = { value: new T.Vector3() };
-export const FOG = { density: { value: NIGHT ? 0.006 : SEA ? 0.0044 : IRON ? 0.0104 : EVENING ? 0.0088 : 0.0125 }, color: new T.Color(NIGHT ? '#0b0f14' : SEA ? '#a9b4ba' : IRON ? '#9aa79a' : EVENING ? '#a59e84' : '#8a9f86') };
+export const FOG = { density: { value: NIGHT ? 0.006 : SEA ? 0.0044 : IRON ? 0.0104 : LEVEL === 7 ? 0.0038 : LEVEL === 6 ? 0.0042 : EVENING ? 0.0088 : 0.0125 }, color: new T.Color(NIGHT ? '#0b0f14' : SEA ? '#a9b4ba' : IRON ? '#9aa79a' : LEVEL === 7 ? '#6e6068' : LEVEL === 6 ? '#a9977c' : EVENING ? '#a59e84' : '#8a9f86') };
 /** Replaces three's fog with height-aware fog that glows towards the sun. Must run before any material compiles. */
 export function installFog() {
   const C = T.ShaderChunk as Record<string, string>; const s = SUN_DIR;

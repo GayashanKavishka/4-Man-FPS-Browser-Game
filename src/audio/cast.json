@@ -19,11 +19,12 @@
     "Medic": { "engine": "m2", "pitch": 1.02, "speed": 1.05 },
     "Villain": { "engine": "m2", "pitch": 0.9, "speed": 0.92, "clear": true },
     "Anil": { "engine": "m2", "pitch": 0.9, "speed": 0.92, "clear": true },
+    "Giant": { "engine": "m1", "pitch": 0.74, "speed": 0.9, "muffle": true },
     "Chief1": { "engine": "m1", "pitch": 0.87, "speed": 0.95 },
     "Chief2": { "engine": "m2", "pitch": 1.05, "speed": 0.97 },
     "Navy1": { "engine": "m1", "pitch": 0.9, "speed": 1.02 },
     "Navy2": { "engine": "m2", "pitch": 1.08, "speed": 1.08 },
-    "Base": { "engine": "m2", "pitch": 1.0, "speed": 1.06 },
+    "Base": { "engine": "m1", "pitch": 1.1, "speed": 1.08 },
     "GuardA": { "engine": "m1", "pitch": 1.08, "speed": 1.0, "muffle": true },
     "GuardB": { "engine": "m2", "pitch": 0.88, "speed": 1.0, "muffle": true }
   },

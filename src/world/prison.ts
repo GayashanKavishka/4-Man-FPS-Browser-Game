@@ -1,17 +1,17 @@
 /** Mission 5: the enemy's building, one storey, seen from above in metres. North is -Z. Pure data for the builder, the light, the guards and the tests.
  *  Walls run on half-metre lines, so the 1 m walking grid stops exactly at them. */
-import type { V2 } from './layout'; import { smooth } from '../core/math';
+import type { V2 } from './layout'; import { LEVEL } from '../state/save'; import { smooth } from '../core/math';
 export const ROOF = 3.1, DOOR_H = 2.15, THICK = 0.2;
-export type DoorId = 'cell' | 'radio' | 'exit'; export interface Gap { c: number; /** half its width */ h: number; /** a door that can be shut */ id?: DoorId }
+export type DoorId = 'cell' | 'radio' | 'exit' | 'back'; export interface Gap { c: number; /** half its width */ h: number; /** a door that can be shut */ id?: DoorId }
 export interface Wall { /** runs along x (else along z) */ x: boolean; at: number; a: number; b: number; gaps: Gap[]; outer?: boolean }
 const D = (c: number, id?: DoorId, h = 0.65): Gap => ({ c, h, id }), W = (x: boolean, at: number, a: number, b: number, gaps: Gap[] = [], outer = false): Wall => ({ x, at, a, b, gaps, outer });
-export const WALLS5: Wall[] = [W(true, 18.5, -24.5, 24.5, [], true), W(true, -18.5, -24.5, 24.5, [], true), W(false, -24.5, -18.5, 18.5, [], true), W(false, 24.5, -18.5, 18.5, [D(1, 'exit', 1.1)], true),
+export const WALLS5: Wall[] = [W(true, 18.5, -24.5, 24.5, [], true), W(true, -18.5, -24.5, 24.5, [], true), W(false, -24.5, -18.5, 18.5, /* mission 6: a back door at the end of the south corridor */ LEVEL === 6 ? [D(9, 'back')] : [], true), W(false, 24.5, -18.5, 18.5, [D(1, 'exit', 1.1)], true),
   /* rooms in the south */ W(true, 10.5, -24.5, 24.5, [D(-21.5, 'cell'), D(-13.5), D(-6.5), D(0.5), D(6.5), D(12.5), D(20.5)]), W(false, -17.5, 10.5, 18.5), W(false, -10.5, 10.5, 18.5), W(false, -2.5, 10.5, 18.5), W(false, 8.5, 10.5, 18.5),
   /* the middle: canteen, office, security room, entrance hall */ W(true, 7.5, -24.5, -10.5, [D(-18.5)]), W(true, 7.5, -7.5, 10.5, [D(6.5)]), W(true, 7.5, 13.5, 24.5, [D(19.5)]), W(true, -4.5, -24.5, -10.5, [D(-15.5)]), W(true, -4.5, -7.5, 10.5, [D(-1.5)]), W(true, -4.5, 13.5, 24.5, [D(19.5)]),
   W(false, -10.5, -4.5, 7.5, [D(1.5)]), W(false, -7.5, -4.5, 7.5, [D(3.5)]), W(false, 2.5, -4.5, 7.5), W(false, 10.5, -4.5, 7.5, [D(0.5)]), W(false, 13.5, -4.5, 7.5, [D(1, undefined, 1.1)]),
   /* rooms in the north */ W(true, -7.5, -24.5, 24.5, [D(-19.5, 'radio'), D(-10.5), D(-0.5), D(9.5), D(19.5)]), W(false, -14.5, -18.5, -7.5), W(false, -5.5, -18.5, -7.5), W(false, 4.5, -18.5, -7.5), W(false, 14.5, -18.5, -7.5)];
 /** Where each shut door stands: centre, whether it lies along x, half its width. */
-export const DOORS5: Record<DoorId, { at: V2; x: boolean; h: number }> = { cell: { at: [-21.5, 10.5], x: true, h: 0.65 }, radio: { at: [-19.5, -7.5], x: true, h: 0.65 }, exit: { at: [24.5, 1], x: false, h: 1.1 } };
+export const DOORS5: Record<DoorId, { at: V2; x: boolean; h: number }> = { cell: { at: [-21.5, 10.5], x: true, h: 0.65 }, radio: { at: [-19.5, -7.5], x: true, h: 0.65 }, exit: { at: [24.5, 1], x: false, h: 1.1 }, back: { at: [-24.5, 9], x: false, h: 0.65 } };
 export interface Seg { x: boolean; at: number; a: number; b: number }
 /** The solid stretches of all walls; doors count as wall unless they are named here as open. */
 export function segments(open: readonly DoorId[] = []): Seg[] { const o: Seg[] = []; for (const w of WALLS5) { let a = w.a; for (const g of [...w.gaps].sort((p, q) => p.c - q.c)) { if (g.id && !open.includes(g.id)) continue; o.push({ x: w.x, at: w.at, a, b: g.c - g.h }); a = g.c + g.h; } o.push({ x: w.x, at: w.at, a, b: w.b }); } return o; }
