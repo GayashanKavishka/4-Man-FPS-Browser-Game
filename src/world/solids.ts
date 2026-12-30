@@ -1,5 +1,5 @@
 /** Static collision shapes shared by Rapier, navigation and cover selection. y is the shape centre. */
-export interface Solid { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number; r?: number; surface: 'wood' | 'stone' | 'metal' | 'dirt'; cover?: boolean; nav?: boolean }
+export interface Solid { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number; r?: number; surface: 'wood' | 'stone' | 'metal' | 'dirt'; cover?: boolean; nav?: boolean; /** a railing: people stop at it, bullets and eyes pass */ open?: boolean }
 export const solids: Solid[] = [];
 export const addBox = (x: number, y: number, z: number, hx: number, hy: number, hz: number, yaw = 0, surface: Solid['surface'] = 'wood', cover = false, nav = true) => { solids.push({ x, y, z, hx, hy, hz, yaw, surface, cover, nav }); };
 export const addCyl = (x: number, y: number, z: number, r: number, hy: number, surface: Solid['surface'] = 'wood', cover = false) => { solids.push({ x, y, z, hx: r, hy, hz: r, yaw: 0, r, surface, cover, nav: true }); };

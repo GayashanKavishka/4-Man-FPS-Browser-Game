@@ -61,7 +61,7 @@ export function buildRifle(kind: RifleKind = 'carbine', firstPerson = false): Ri
   metal.push(prof([[-0.074, 0.032], [0.118, 0.032], [0.118, -0.046], [0.052, -0.04], [0.048, -0.006], [-0.03, -0.008], [-0.05, 0.004], [-0.074, 0.012]], 0.031, 0.003));
   metal.push(prof([[0.121, -0.052], [0.049, -0.045], [0.05, -0.034], [0.12, -0.04]], 0.038, 0.002)); // flared magwell
   metal.push(box(-0.03, -0.018, 0.02, 0.026, 0.037), box(0.02, 0.03, -0.001, 0.014, 0.036, 0.001), box(-0.022, 0.0, 0.012, 0.017, 0.038, 0.001)); // stop, release, selector
-  metal.push(box(-0.092, -0.074, 0.064, 0.072, 0.052, 0.002)); // charging handle
+  if (kind !== 'enemy') metal.push(box(-0.092, -0.074, 0.064, 0.072, 0.052, 0.002)); // charging handle
   for (const [f, y] of [[-0.058, 0.024], [0.108, 0.026], [0.0, 0.006], [-0.014, 0.008]] as P[]) steel.push(pin(f, y, 0.0032, 0.0335));
   // Trigger and guard
   metal.push(prof([[0.05, -0.012], [0.046, -0.032], [0.036, -0.038], [-0.012, -0.036], [-0.024, -0.026], [-0.026, -0.03], [-0.014, -0.04], [0.038, -0.0425], [0.05, -0.035], [0.055, -0.012]], 0.012, 0.001));
@@ -101,7 +101,7 @@ export function buildRifle(kind: RifleKind = 'carbine', firstPerson = false): Ri
   const bolt = new T.Group(); bolt.add(new T.Mesh(merge([box(0.014, 0.072, 0.047, 0.063, 0.004, 0.0006, 0.0174)]), M.steel)); if (kind === 'enemy') bolt.add(new T.Mesh(merge([box(0.05, 0.06, 0.052, 0.06, 0.024, 0.002, 0.026)]), M.steel));
   // Sights
   const sight = new T.Object3D();
-  if (kind === 'enemy') { metal.push(box(0.1, 0.128, 0.078, 0.092, 0.018, 0.002)); metal.push(box(hg + 0.026, hg + 0.036, B, 0.1, 0.004, 0.001)); sight.position.set(0, 0.102, 0); }
+  if (kind === 'enemy') { /* open sights: a notch near the eye, a post between two ears at the muzzle */ metal.push(box(0.085, 0.128, 0.078, 0.098, 0.018, 0.002)); for (const s of [-1, 1]) metal.push(box(0.085, 0.092, 0.096, 0.1065, 0.0068, 0.0006, s * 0.0058)); metal.push(box(hg + 0.022, hg + 0.04, B, 0.088, 0.012, 0.002), box(hg + 0.029, hg + 0.034, 0.086, 0.1055, 0.0026, 0.0004)); for (const s of [-1, 1]) metal.push(box(hg + 0.025, hg + 0.038, 0.084, 0.11, 0.0022, 0.0006, s * 0.0105)); sight.position.set(0, 0.106, 0); }
   else if (kind === 'marksman') { const y = 0.123; black.push(lathe([[-0.075, 0.017], [-0.074, 0.021], [-0.03, 0.021], [-0.022, 0.0155], [0.09, 0.0155], [0.11, 0.0245], [0.165, 0.0245], [0.166, 0.021]], y, 24)); metal.push(box(-0.012, 0.008, 0.084, 0.11, 0.022), box(0.062, 0.082, 0.084, 0.11, 0.022)); black.push(new T.CylinderGeometry(0.01, 0.01, 0.022, 16).translate(0, y + 0.02, -0.035)); sight.position.set(0, y, 0); }
   else { const y = 0.1235, f0 = 0.005, f1 = 0.075; // holographic sight: base, hood with open window
     black.push(box(f0 - 0.012, f1 + 0.012, 0.085, 0.0985, 0.034, 0.003)); const hood = new T.Shape(); hood.moveTo(-0.021, -0.027); hood.lineTo(0.021, -0.027); hood.lineTo(0.021, 0.015); hood.quadraticCurveTo(0.021, 0.022, 0.014, 0.022); hood.lineTo(-0.014, 0.022); hood.quadraticCurveTo(-0.021, 0.022, -0.021, 0.015); hood.closePath();

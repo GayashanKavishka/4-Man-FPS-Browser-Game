@@ -1,8 +1,9 @@
 export interface WeaponSpec { mag: number; rpm: number; tactical: number; empty: number; damage: number }
 export const CARBINE: WeaponSpec = { mag: 30, rpm: 720, tactical: 2.05, empty: 2.75, damage: 34 };
-/** Silenced pistol: one shot per click, quiet, and deadly against a man who suspects nothing. */ export const PISTOL: WeaponSpec = { mag: 15, rpm: 380, tactical: 1.55, empty: 1.95, damage: 38 }; export const SNEAK = 3; export type GunKind = 'rifle' | 'pistol' | 'rocket' | 'door'; /** Its damage comes from the explosion. */ /** Machine gun in the helicopter's door, with belts of 120. */ export const DOORGUN: WeaponSpec = { mag: 120, rpm: 780, tactical: 2.4, empty: 2.7, damage: 24 };
+/** Silenced pistol: one shot per click, quiet, and deadly against a man who suspects nothing. */ export const PISTOL: WeaponSpec = { mag: 15, rpm: 380, tactical: 1.55, empty: 1.95, damage: 38 }; export const SNEAK = 3; export type GunKind = 'rifle' | 'pistol' | 'rocket' | 'door' | 'captured'; /** Its damage comes from the explosion. */ /** Machine gun in the helicopter's door, with belts of 120. */ export const DOORGUN: WeaponSpec = { mag: 120, rpm: 780, tactical: 2.4, empty: 2.7, damage: 24 };
+/** Rifle taken from a fallen enemy: slower and harder to hold than the carbine, but it hits harder. */ export const CAPTURED: WeaponSpec = { mag: 30, rpm: 600, tactical: 2.35, empty: 3.05, damage: 42 };
 export const LAUNCHER: WeaponSpec = { mag: 1, rpm: 60, tactical: 2.3, empty: 2.3, damage: 0 };
-/** Most spare rounds the player can carry. */ export const CARRY = { rifle: 240, pistol: 90 } as const;
+/** Most spare rounds the player can carry. */ export const CARRY = { rifle: 240, pistol: 90, captured: 180 } as const;
 export const HIT_MULT = { head: 3.4, torso: 1, limb: 0.62 } as const;
 /** Ammunition, fire-rate and reload rules. One extra round stays chambered after a tactical reload. */
 export class WeaponState { ammo: number; reloading = 0; reloadTotal = 0; wasEmpty = false; private cool = 0; constructor(readonly spec: WeaponSpec, public reserve: number) { this.ammo = spec.mag; }

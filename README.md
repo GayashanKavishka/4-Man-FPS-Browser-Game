@@ -1,6 +1,6 @@
 # 4-MAN
 
-A first-person shooter for the browser with three missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, and at last with the SF Riders, on motorcycles through a mountain jungle. The dialogue is in Sinhala, with Sinhala and English subtitles.
+A first-person shooter for the browser with four missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, then with the SF Riders, on motorcycles through a mountain jungle, and at last with the whole team again, over the open sea onto a weapons ship. The dialogue is in Sinhala, with Sinhala and English subtitles.
 
 | Team | Role |
 |---|---|
@@ -27,12 +27,14 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | W A S D, mouse | Move, look |
 | Left / right mouse | Fire / aim |
 | 1 / 2, or Q or mouse wheel | Rifle / silenced pistol. With the rocket launcher, Q and the wheel switch between it and the rifle |
+| 4 | Enemy rifle, when you have taken one (hold G at a fallen enemy) |
 | 3 | Rocket launcher, once Captain Lalith has handed it to you (mission 2) |
 | R | Reload |
 | Shift | Sprint |
 | C | Crouch (toggle) |
 | Ctrl | Lie down, on level open ground only (Ctrl, C, Space or sprint to get up) |
 | Space | Jump |
+| T (hold) | Aim a grenade and see where it will land; let go to throw. A short press throws straight away (mission 4, three grenades) |
 | E (hold) | Take the documents, disable the radio, free the hostage, search bodies for ammunition (once each) |
 | F | Get in the helicopter, at its open door, in the jeep, or back on the motorcycle |
 | W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
@@ -56,6 +58,8 @@ An enemy who fires from more than 25 m away, or from behind leaves, gets a red o
 ### Ammunition
 
 Stand next to a fallen enemy and hold E to search him: 30 rifle rounds and 8 pistol rounds (60 rifle rounds from a heavy gunner), once per body. The menu and the first kill both remind you.
+
+Hold G instead to take his rifle. It goes into slot 4 beside your own weapons: 30 rounds loaded and 30 spare, slower than the carbine, more recoil, more damage, open sights. While you have it, every body you search also gives 30 rounds for it (60 from a heavy gunner). It is kept at checkpoints, but not carried into the next mission.
 
 ### Going quietly
 
@@ -87,7 +91,7 @@ Operation Rana. Saradiyal joins the SF Riders: four different motorcycles, each 
 
 1. **Assignment** and **convoy**: two scenes, at the base and on the road.
 2. **Patrol**: look around and shoot from the back seat. C ducks behind the rider.
-3. **Roadblock**: the four machines swing across the road and everyone gets off and fights from behind them. When the road is clear, press F at your motorcycle to get back on. You ride on with enemy bikes behind you.
+3. **Enemy camp**: tents, a watchtower, a fuel store and an ammunition store around the road. The four machines swing across the road and everyone gets off and fights from behind them. When the enemies are down, blow up both stores: shoot them from a distance, or stand beside them and hold E, then get away within five seconds. The tents burn with them. If you do nothing for about 40 seconds, the riders shoot at the stores themselves. Then press F at your motorcycle to get back on. You ride on with enemy bikes behind you.
 4. **Ambush**: a scene in which three motorcycles are lost, one to a rocket, one to a burst tyre and one to a felled palm. Rider 4 is hit. Then you hold off the attack from behind the last machine.
 5. **Last ride**: you change seats and drive about 500 m through a stream, round logs and rocks and up the mountain road, with enemies beside and behind you.
 6. **Extraction**: the helicopter covers the climb, lands in the clearing and takes both men aboard.
@@ -113,6 +117,48 @@ Every playable part is a checkpoint, and Space skips the scenes. Nobody on the t
 | Road, clearings, obstacles | [src/world/trail.ts](src/world/trail.ts) |
 
 In development, `?m=3` in the address opens this mission directly.
+
+## Mission 4: Deep Water
+
+A ship in the middle of the sea supplies the enemy with weapons. All four men cross the water in one small boat to sink it.
+
+1. **Across the sea**: a scene in the boat. Lalith explains the job, until Hakka sees enemy boats ahead.
+2. **Boat fight**: you are on the machine gun in the bow while Lalith steers. Five boats come in three groups: two, two, and a gunboat with rockets. Shoot the men or the engine, shoot rockets out of the air, duck with C. The boat has its own health bar, and the mission fails when it is empty.
+3. **Boarding**: a scene in which the team climbs the ship's ladder.
+   You carry **three grenades** for the whole ship (T). One can hit several men standing together: it reaches 8 metres, and crates and walls stop nearly half of it. It also hurts you if you stand too close.
+4. **Main deck**, then the **hold** below it, where you set the first charge beside the weapons.
+5. **After deck**, with men firing from the higher decks, then the **engine room**, for the second charge.
+6. **Bridge**, on the top deck, for the third charge. Hold E to set a charge once the enemies around it are down.
+7. **Escape**: the charges go off 90 seconds after the third is set. Go back along the ship, past the last enemies, and hold E at the gate in the rail to climb down to the boat, or simply jump over the side beside it.
+8. **Withdrawal**: a scene in which the ship explodes, burns and sinks behind you, until Galta sees boats ahead.
+9. **Surrounded**: eight small boats attack from every side. When half of them are gone, or after 75 seconds, a helicopter joins them.
+10. **Helicopter**: a boss fight with its own health bar. You shoot at the helicopter while the others take the boats, whose bullets now hurt you and your boat much less. Its engine, under the rotor, takes double damage. Duck from its rockets or shoot them down.
+11. **The end**: when a quarter of its health is left, a scene shows how the team loses the boat. Only Lalith comes up again, and the enemy leader opens the helicopter's door. The mission counts as passed, and the story is "to be continued".
+
+Every playable part is a checkpoint, and Space skips the scenes. When you start a new part with little ammunition, your team hands you magazines. If you fall overboard, you climb back up at the checkpoint with less health.
+
+| Part | Code |
+|---|---|
+| Order of the stages, seconds until the explosion (`FUSE`) | [src/mission/stages4.ts](src/mission/stages4.ts) |
+| Scenes, enemy positions (`MEN`), charges | [src/mission/Mission4.ts](src/mission/Mission4.ts) |
+| Boat fights and their difficulty numbers (`FIGHT`, `SWARM`) | [src/mission/SeaFight.ts](src/mission/SeaFight.ts) |
+| Helicopter (`RAID`) and the enemy leader in it | [src/mission/Raider.ts](src/mission/Raider.ts) |
+| Face and clothes of the enemy leader (`Villain`); his name in subtitles is in `RANKED` | [src/characters/looks.ts](src/characters/looks.ts), [src/characters/roster.ts](src/characters/roster.ts) |
+| Fireballs, smoke, burning wreckage | [src/fx/Fx.ts](src/fx/Fx.ts), [src/fx/Debris.ts](src/fx/Debris.ts) |
+| Grenades: number, fuse, reach, damage (`GRENADE`) | [src/fx/Grenades.ts](src/fx/Grenades.ts) |
+| Plan of the ship: decks, stairs, cover, charges | [src/world/ship.ts](src/world/ship.ts) |
+| Look of the ship | [src/world/shipBuild.ts](src/world/shipBuild.ts) |
+| Boats, water | [src/world/boats.ts](src/world/boats.ts), [src/world/sea.ts](src/world/sea.ts) |
+
+In development, `?m=4` in the address opens this mission directly.
+
+## Changing the characters
+
+Every man has an entry in [src/characters/looks.ts](src/characters/looks.ts): skin, hair, beard, moustache, face shape, hat, and the colours and camouflage of his uniform. Lalith wears a maroon beret, Hakka a near-black suit with an SF badge on both upper arms, a black bush hat and a scarf, Galta a black helmet and vest, the SF Riders of mission 3 (and Saradiyal while he rides with them) the same near-black suit and badge as Hakka, and Saradiyal otherwise a sand-coloured helmet and vest with goggles.
+
+The four faces are in `FACES` at the top of that file, separate from the uniforms. To give one man another's face, swap the names in `LOOKS` (for example `man(FACES.galta, …)`).
+
+With the development server running, `node scripts/look.mjs "a=squad.html?v=face&d=1&n=Lalith,Hakka"` takes a close-up picture into `test-output/a.png`.
 
 ## Changing the dialogue
 
@@ -143,7 +189,9 @@ On the laptop's built-in Intel graphics the same scene runs at about 8 fps on Hi
 
 Resolution drops automatically when the frame rate sags. Change the preset in Settings; it applies after a reload.
 
-Mission 3 on High: patrol 74 / 41, roadblock 73 / 55, after the ambush 58 / 51, driving 64 / 40, mountain road 73 / 47, sky fight 75 / 53.
+Mission 3 on High: patrol 74 / 41, enemy camp 73 / 55, after the ambush 58 / 51, driving 64 / 40, mountain road 73 / 47, sky fight 75 / 53.
+
+Mission 4 on High: boat fight 107 / 82, surrounded 82 / 59, helicopter 76 / 62, main deck 65 / 37, bow 59 / 21, hold 91 / 59, after deck 99 / 77, engine room 101 / 73, bridge 85 / 48.
 
 ## Checks
 
@@ -164,7 +212,7 @@ Mission 3 on High: patrol 74 / 41, roadblock 73 / 55, after the ambush 58 / 51, 
 | `node scripts/shot.mjs a=tools/bikes.html?no=1` | One of the four motorcycles with its crew (`no=1` to `4`), in `test-output/` |
 | `node scripts/gait.mjs name [set=a] [set=b] [set=c]` | Film strips of walking, running, crouching and kneeling, with measured foot sliding, in `test-output/` |
 | `node scripts/moves.mjs` | Pictures of the same movements in the game |
-| `node scripts/perf-game.mjs [town or riders] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3); run it alone |
+| `node scripts/perf-game.mjs [town, riders or ship] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4); run it alone |
 
 ## Known limitations
 
@@ -174,6 +222,7 @@ Mission 3 on High: patrol 74 / 41, roadblock 73 / 55, after the ambush 58 / 51, 
 - Hostiles notice you, not your squadmates, until fighting starts.
 - Voices of the driver, the doctor and the SF Riders are made from the same two voices as the others.
 - Mission 3's motorcycles, buildings and wrecks are modelled in code, and riders are posed on their seats by code instead of motion capture. The crashes follow fixed paths, so they look the same every time.
+- Mission 4's ship, boats and sea are modelled in code. Each place on the ship has one floor, so its decks are stepped and you cannot walk under a higher deck.
 - Squadmates can be wounded but not killed, so the mission can always be finished.
 - Loading takes about 15 seconds, most of it preparing shaders so they do not stall play.
 - A single hitch of about 0.2 seconds can occur once per browser launch.

@@ -2,4 +2,4 @@ import type { Sit, Soldier } from '../characters/Soldier'; import { WAR, type Se
 /** How people sit on the motorcycles. */ export const ASTRIDE: Record<Seat3, Sit> = { rider: { thigh: 1.2, shin: -0.42, spread: 0.34, lean: -0.2, toe: 0.12 }, pillion: { thigh: 1.22, shin: -0.3, spread: 0.42, lean: -0.08, toe: 0.08 } };
 /** Puts a man on a seat for this frame. A rider holds the bars; a pillion holds his rifle, or the rail when `hold` is set. `down` lets the rider's left foot reach the ground. */
 export function mount(b: WarBike, k: Seat3, s: Soldier, hold = k === 'rider', down = false) { s.sit = ASTRIDE[k]; s.crouch = false; s.speed = 0; b.on(WAR[k], s.pos); s.feet = b.feet(k); if (down) { const f = s.feet[0], q = b.at(0.36, 0.105, 0.1); f.copy(q); } s.hands = hold ? (k === 'rider' ? b.grips() : (WAR.rail.map((p) => b.on(p)) as [T.Vector3, T.Vector3])) : null; if (s.pose !== 'aim') { s.yaw = s.aimYaw = b.yaw; s.aimPitch = 0; } }
-/** Off the machine. */ export function dismount(s: Soldier) { s.sit = s.hands = s.feet = null; }
+/** Off the machine. */ export function dismount(s: Soldier) { s.sit = s.hands = s.feet = s.adrift = null; s.slung = false; }

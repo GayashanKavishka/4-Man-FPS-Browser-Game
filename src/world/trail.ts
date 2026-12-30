@@ -16,6 +16,8 @@ export function trailDist(x: number, z: number) { const g = (grid ??= bake()), u
 /** Open ground: middle and radius. The road's own places are given as metres along it. */
 export interface Glade { at: V2; r: number } export const BASE: Glade = { at: [-92, 104], r: 19 };
 /** Where the convoy meets the first group, and where it stops. */ export const CONTACT_S = 217, CONTACT: Glade = (() => { const q = trailAt(CONTACT_S + 30); return { at: [q.x, q.z] as V2, r: 18 }; })();
+/** The enemy camp around the road in that glade: metres along the road and to its right; everything keeps clear of the road itself. */
+export const CAMP3 = { tents: [[244, 11.5], [252.5, 13.2], [242.5, -12.4]], fuel: [260.5, 8.6], ammo: [255, -10.6], tower: [247.5, -7.4], fire: [250, 7.2], bags: [[237.5, 5.7, 0, 3.5], [237.5, -5.7, 0, 3.5], [245.5, 5.3, 1, 3], [262, -5.4, 1, 3]], crates: [[241.5, 8.2, 0.4], [264.5, 5.4, 1.2]], boxes: [[239.5, -8.4, 0.3], [256.2, 11.9, 1.4], [241.5, 5.6, 0.2]] } as const;
 /** The ambush, in thick jungle. */ export const AMBUSH_S = 372; /** The road runs through the stream here. */ export const FORD_S = 449;
 export const LANDING: Glade = { at: [-86, -96], r: 19 }; /** middle of the pad, a little away from the end of the road */ export const PAD: V2 = [-90, -99];
 /** Metres to the edge of the nearest glade; negative inside. */ export const gladeDist = (x: number, z: number) => Math.min(...[BASE, CONTACT, LANDING].map((g) => Math.hypot(x - g.at[0], z - g.at[1]) - g.r));
