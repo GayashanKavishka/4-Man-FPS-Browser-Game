@@ -2,7 +2,7 @@ import type { V2 } from '../world/layout';
 export type EnemyState = 'idle' | 'patrol' | 'alert' | 'investigate' | 'engage' | 'defeated';
 export interface Senses { dt: number; hp: number; /** detection per second this frame */ sight: number; seesTarget: boolean; targetPos: V2; heardAt: V2 | null; /** true when a sound clearly means combat */ gunfire: boolean; allyAlert: V2 | null; atDestination: boolean; hasRoute: boolean }
 /** Idle -> Patrol -> Alert -> Investigate -> Engage -> Defeated. Movement and shooting are carried out by the agent. */
-export class EnemyBrain { state: EnemyState = 'idle'; detection = 0; time = 0; lastKnown: V2 | null = null; sinceSeen = 99; justEngaged = false; private idleFor = 2; private search = 0; /** seconds left of an active hunt for whoever killed a comrade */ sweep = 0;
+export class EnemyBrain { state: EnemyState = 'idle'; detection = 0; time = 0; lastKnown: V2 | null = null; sinceSeen = 99; justEngaged = false; private idleFor = 2; private search = 0; /** seconds without a sight of him before he starts to search */ patience = 14; /** seconds left of an active hunt for whoever killed a comrade */ sweep = 0;
   constructor(private rand: () => number = Math.random) {}
   private go(s: EnemyState) { if (this.state !== s) { this.state = s; this.time = 0; } }
   forceEngage(p: V2) { if (this.state === 'defeated') return; this.lastKnown = p; this.detection = 1; this.sinceSeen = 0; this.sweep = 0; if (this.state !== 'engage') this.justEngaged = true; this.go('engage'); }
@@ -16,5 +16,5 @@ export class EnemyBrain { state: EnemyState = 'idle'; detection = 0; time = 0; l
       case 'patrol': if (this.detection > 0.32) this.go('alert'); else if (s.atDestination) this.go('idle'); break;
       case 'alert': if (this.time > 1.3) { if (this.lastKnown && (this.detection > 0.2 || this.sinceSeen > 1)) { this.search = 0; this.go('investigate'); } else if (this.time > 3) this.go('idle'); } break;
       case 'investigate': if (this.sweep > 0) { this.sweep -= s.dt; this.detection = Math.max(this.detection, 0.3); } else if (s.atDestination || this.time > 20) { this.search += s.dt; if (this.search > 5.5) { this.detection = 0; this.lastKnown = null; this.go('idle'); } } break;
-      case 'engage': if (this.sinceSeen > 14) { this.detection = 0.6; this.search = 0; this.go('investigate'); } break; }
+      case 'engage': if (this.sinceSeen > this.patience) { this.detection = 0.6; this.search = 0; this.go('investigate'); } break; }
     return this.state; } }

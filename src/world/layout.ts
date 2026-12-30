@@ -1,6 +1,6 @@
 /** Mission geography in metres. North is -Z. Pure data shared by terrain, scattering, AI and mission scripting. */
 import { LEVEL } from '../state/save'; import { DROP, TRACK, roadDist } from './town'; import { PAD, brookZ, trailAt, trailOpen, TRAIL } from './trail';
-export type V2 = readonly [number, number]; /** Mission 2 uses the town in town.ts; the places below then only exist far outside its map. Mission 3 likewise uses trail.ts. */ const TOWN_MAP = LEVEL === 2, TRAIL_MAP = LEVEL === 3, SEA_MAP = LEVEL === 4 /* the ship in ship.ts */, FAR: V2 = [900, 900];
+export type V2 = readonly [number, number]; /** Mission 2 uses the town in town.ts; the places below then only exist far outside its map. Mission 3 likewise uses trail.ts. */ const TOWN_MAP = LEVEL === 2, TRAIL_MAP = LEVEL === 3, SEA_MAP = LEVEL === 4 || LEVEL === 5 /* the ship in ship.ts; the building in prison.ts */, FAR: V2 = [900, 900];
 export const WORLD = 300; export const HALF = WORLD / 2; export const PLAY = 122;
 export const PATH: V2[] = [[0, 112], [-6, 98], [-20, 82], [-36, 68], [-42, 52], [-36, 38], [-26, 26], [-12, 17], [4, 10], [18, 0], [28, -14], [30, -28], [24, -40]];
 export const LEFT_ROUTE: V2[] = [[24, -40], [6, -42], [-18, -46], [-36, -58], [-34, -72], [-24, -78]];

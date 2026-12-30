@@ -7,7 +7,7 @@ function trailHeight(x: number, z: number) { const broad = 2.4 + climb(z) + (fbm
   level(BASE.at, BASE.r, 5.6); level(CONTACT.at, CONTACT.r - 4, 4.6); level(LANDING.at, LANDING.r, 15); for (const [a, b] of [...OLD.ruin, ...OLD.hut]) level([a, b], 7, 2.4 + climb(b) + (fbm(a * 0.014 + 7, b * 0.014 + 31, 3) - 0.5) * 9 + 0.5);
   const sd = Math.abs(z - streamZ(x)), ford = smooth(5, 2, td); h = lerp(h, lerp(-2.15 + fbm(x * 0.3, z * 0.3, 2) * 0.5, -1.74, ford), smooth(ford > 0 ? 17 : 10, 2.4, sd)); return h + peak(x, z) + smooth(116, 148, Math.max(Math.abs(x), Math.abs(z))) * 15; }
 /** Analytic terrain height; everything else samples the baked grid below so visuals, physics and AI agree. */
-export function rawHeight(x: number, z: number) { if (LEVEL === 2) return townHeight(x, z); if (LEVEL === 3) return trailHeight(x, z); if (LEVEL === 4) return shipHeight(x, z);
+export function rawHeight(x: number, z: number) { if (LEVEL === 2) return townHeight(x, z); if (LEVEL === 3) return trailHeight(x, z); if (LEVEL === 4) return shipHeight(x, z); if (LEVEL === 5) return /* a level floor; deep water beyond the edge */ Math.max(Math.abs(x), Math.abs(z)) > 140 ? -8 : 0;
   const low = (fbm(x * 0.011 + 40, z * 0.011 + 12, 3) - 0.5) * 13 + 3.0; const od = dist2(x, z, OVERLOOK);
   let h = low + (fbm(x * 0.055 + 3, z * 0.055 + 8, 3) - 0.5) * 3.4 + 5.2 * Math.exp(-(od * od) / 340);
   const base = low + 5.2 * Math.exp(-(od * od) / 340); const pd = pathDist(x, z);

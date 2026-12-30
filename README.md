@@ -1,6 +1,6 @@
 # 4-MAN
 
-A first-person shooter for the browser with four missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, then with the SF Riders, on motorcycles through a mountain jungle, and at last with the whole team again, over the open sea onto a weapons ship. The dialogue is in Sinhala, with Sinhala and English subtitles.
+A first-person shooter for the browser with five missions. You are Corporal Saradiyal, following Captain Lalith: first with the whole team through dense jungle to a hidden terrorist camp, then only the two of you into an abandoned town to rescue a hostage, then with the SF Riders, on motorcycles through a mountain jungle, then with the whole team again, over the open sea onto a weapons ship. In the fifth mission you are Captain Lalith himself, a prisoner with nothing but a knife. The dialogue is in Sinhala, with Sinhala and English subtitles.
 
 | Team | Role |
 |---|---|
@@ -39,6 +39,7 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | F | Get in the helicopter, at its open door, in the jeep, or back on the motorcycle |
 | W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
 | R (on the motorcycle) | Put it back on the road |
+| F, Q, G (mission 5) | Take a guard down from behind; listen through the walls; drag a body. See [Mission 5](#mission-5-the-captive) |
 | Esc | Pause |
 
 Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
@@ -152,6 +153,42 @@ Every playable part is a checkpoint, and Space skips the scenes. When you start 
 
 In development, `?m=4` in the address opens this mission directly.
 
+## Mission 5: The Captive
+
+You are Captain Lalith, held by General Anil in a building of fourteen rooms. You have a knife and no gun.
+
+1. **The cell**: Lalith is brought in and tied to a chair, General Anil talks to him, and they lock him in. A scene from a few hours earlier shows how the navy finds Hakka, Galta and Saradiyal alive. Then Lalith cuts his ropes and takes down the man outside.
+2. **The key card**: the officer in the office carries it. Take him down, or steal it from behind and leave him.
+3. **The secret meeting**: in the north corridor Lalith hears General Anil and two advisers at the archive door. They plan to test a new missile on Colombo.
+4. **The radio room**: tune the radio with A and D and hold the clear signal. He says where he is and warns the camp about Colombo, but only noise comes back and then the signal breaks. He cannot know whether anybody heard him.
+5. **The main door**: release it in the security room, which also turns the cameras off.
+6. **The way out**: through the entrance hall. The closing scene follows, and the mission counts as passed. A last look at Anil, and at the camp's radio room when Lalith's call came in, points to the final mission, which is not built yet.
+
+How the guards notice you:
+
+- **Light**: the gauge beside your health bar shows how well you can be seen. In the dark a guard nearly has to walk into you.
+- **Sound**: walking is heard nearby, running far away, crouching hardly at all. A thrown bottle (T) draws guards to where it breaks.
+- **Bodies**: a body in the light is found and starts a search. Drag it away with G.
+- **Cameras**: stay out of the beam. A camera that has seen you calls the guards near it.
+- **Signs**: ? over a head means he suspects something, ! means he has seen you. While it is still a ?, get out of sight or into a locker, and he gives up after a while.
+- **Seen**: one guard who sees you calls all the others, so the game goes back to the last checkpoint. Checkpoints come with each stage, each room you enter for the first time and each guard you take down, once nobody is suspicious.
+
+To help you: F takes down a guard from behind with one press, Q (held) shows guards nearby through the walls while your breath lasts, lockers hide you (there are 21, and 21 bottles to collect; small signs point to the nearest ones in sight), and three light switches darken parts of the building until somebody comes to turn them on. Short tips appear when they are useful, each once, and one after a failed try. The canteen guards talk about where the card is. Three secret papers are hidden, and the results give you a rank: Ghost, Shadow, Soldier or Survivor.
+
+Progress is saved at every part and shortly after each guard you take down, once nobody is alarmed.
+
+| Part | Code |
+|---|---|
+| Order of the stages, ranks | [src/mission/stages5.ts](src/mission/stages5.ts) |
+| Scenes, take-down, lockers, radio, what can be used | [src/mission/Mission5.ts](src/mission/Mission5.ts) |
+| Doors, cameras, listening, bodies, signs over heads | [src/mission/Jail.ts](src/mission/Jail.ts) |
+| The scene at sea | [src/mission/Flash.ts](src/mission/Flash.ts) |
+| Plan of the building: walls, lamps, guards and their routes (`GUARDS5`), cameras, papers, bottles | [src/world/prison.ts](src/world/prison.ts) |
+| Look of the building, its light | [src/world/prisonBuild.ts](src/world/prisonBuild.ts), [src/world/field.ts](src/world/field.ts) |
+| How fast guards notice you (`indoors`) | [src/ai/Enemies.ts](src/ai/Enemies.ts) |
+
+In development, `?m=5` in the address opens this mission directly.
+
 ## Changing the characters
 
 Every man has an entry in [src/characters/looks.ts](src/characters/looks.ts): skin, hair, beard, moustache, face shape, hat, and the colours and camouflage of his uniform. Lalith wears a maroon beret, Hakka a near-black suit with an SF badge on both upper arms, a black bush hat and a scarf, Galta a black helmet and vest, the SF Riders of mission 3 (and Saradiyal while he rides with them) the same near-black suit and badge as Hakka, and Saradiyal otherwise a sand-coloured helmet and vest with goggles.
@@ -193,13 +230,15 @@ Mission 3 on High: patrol 74 / 41, enemy camp 73 / 55, after the ambush 58 / 51,
 
 Mission 4 on High: boat fight 107 / 82, surrounded 82 / 59, helicopter 76 / 62, main deck 65 / 37, bow 59 / 21, hold 91 / 59, after deck 99 / 77, engine room 101 / 73, bridge 85 / 48.
 
+Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hall 79 / 49, depot 84 / 60.
+
 ## Checks
 
 | Command | What it does |
 |---|---|
 | `npm run check` | Type-check, unit tests and production build |
 | `node scripts/opening.mjs [seconds ...]` | Pictures of the menu and the opening scene, in `test-output/` |
-| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server) |
+| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server). With `-- tease` it renders the music of Mission 5 from `scripts/assets/tease.ts` instead |
 | `node scripts/camps.mjs` | Pictures of the small camp and both briefings, in `test-output/` |
 | `node scripts/features.mjs` | Pictures of the pistol, lying down, the animals and the tents, in `test-output/` |
 | `node scripts/ending.mjs [seconds ...]` | Pictures of the landing and every shot of the closing scene, in `test-output/` |
@@ -212,7 +251,7 @@ Mission 4 on High: boat fight 107 / 82, surrounded 82 / 59, helicopter 76 / 62, 
 | `node scripts/shot.mjs a=tools/bikes.html?no=1` | One of the four motorcycles with its crew (`no=1` to `4`), in `test-output/` |
 | `node scripts/gait.mjs name [set=a] [set=b] [set=c]` | Film strips of walking, running, crouching and kneeling, with measured foot sliding, in `test-output/` |
 | `node scripts/moves.mjs` | Pictures of the same movements in the game |
-| `node scripts/perf-game.mjs [town, riders or ship] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4); run it alone |
+| `node scripts/perf-game.mjs [town, riders, ship or jail] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4, `jail` for mission 5); run it alone |
 
 ## Known limitations
 
@@ -223,6 +262,7 @@ Mission 4 on High: boat fight 107 / 82, surrounded 82 / 59, helicopter 76 / 62, 
 - Voices of the driver, the doctor and the SF Riders are made from the same two voices as the others.
 - Mission 3's motorcycles, buildings and wrecks are modelled in code, and riders are posed on their seats by code instead of motion capture. The crashes follow fixed paths, so they look the same every time.
 - Mission 4's ship, boats and sea are modelled in code. Each place on the ship has one floor, so its decks are stepped and you cannot walk under a higher deck.
+- Mission 5's building, doors, cameras, navy boats and knife are modelled in code. Its lamps light the rooms from a map worked out in advance, so people have soft shadows under them instead of sharp ones.
 - Squadmates can be wounded but not killed, so the mission can always be finished.
 - Loading takes about 15 seconds, most of it preparing shaders so they do not stall play.
 - A single hitch of about 0.2 seconds can occur once per browser launch.
