@@ -6,6 +6,7 @@ export const ROAD7: V2[] = [[118, 118], [110, 108], [101, 97], [90, 87], [78, 79
 /** The posts on the way: middle and radius of the cleared ground. */ export const POSTS = { wreck: { at: [78, 79] as V2, r: 15 }, block: { at: [38, 61] as V2, r: 16 }, depot: { at: [3, 37] as V2, r: 18 } } as const;
 /** The walled yard of the big fight, and the vehicle yard on the first hill. */ export const YARD7 = { x0: -53, x1: -11, z0: -17, z1: 21 }, HILL7: V2 = [-23, -60], HILL7_R = 19;
 /** The bridge runs along x at this z; half its width. */ export const BRIDGE = { x0: -4, x1: 54, z: -66, w: 3.6 } as const;
+/** The steel gate stands in the middle of the bridge, at this x. */ export const GATE_X = 24;
 /** The second hill, its control room (inside measures) and the missile. */ export const SITE: V2 = [86, -70], SITE_R = 31, ROOM7 = { x0: 62, x1: 74, z0: -71, z1: -61 } as const, ROOM_H = 3.3, MISSILE: V2 = [97, -76];
 /** Middle of the gorge: it comes from the north between the hills and turns east, so that the second hill stands alone. */
 const GORGE: V2[] = [[25, -160], [25, -66], [30, -42], [50, -24], [80, -15], [160, -9]];
@@ -34,7 +35,7 @@ const p0r = POSTS.wreck.r;
 /** What feet, wheels and bullets meet: the same ground with the bridge's deck. */ export const launchHeight = (x: number, z: number) => (onBridge(x, z) ? TOP : launchGround(x, z));
 // ---- Things that stand about. Turn 0 means the long side runs along x.
 /** Sandbag walls: x, z, turn, length. */ export const BAGS7: [number, number, number, number][] = [[68, 68, 0.6, 3.5], [71, 85, -0.9, 3], [61, 76, 1.5, 3], [42, 66, 0.45, 4], [33, 56.5, 0.45, 4], [30, 66, 1.4, 3], [47.5, 59, 1.1, 3], [14, 41, 0.9, 3.5], [6, 47, 0.6, 3], [-6, 40, 1.4, 3.5], [2, 27, 0.2, 3.5], [-31.6, -24.2, 0.05, 3], [-33, -31, 0.05, 3.2], [-27, -38, 0.3, 2.8], [-36, -44, 0.1, 3], [-31, -53, 0.5, 3.2], [-18, -52, 0.2, 3], [-13, -61, 1.3, 3], [-13.4, -70.4, 1.7, 3]];
-/** Concrete blocks across the road: x, z, turn. */ export const BLOCKS7: [number, number, number][] = [[43.6, 60.6, 1.2], [41.5, 69, 1.35], [34.5, 63.8, 1.15], [32, 57, 1.3], [-24, -57, 0.4], [-20, -66, 1.45]];
+/** Concrete blocks across the road: x, z, turn. */ export const BLOCKS7: [number, number, number][] = [[43.6, 60.6, 1.2], [41.5, 69, 1.35], [34.5, 63.8, 1.15], [32, 57, 1.3], [-24, -57, 0.4], [-20, -66, 1.45], /* on the bridge: one has to weave through */ [9, -64.1, 1.571], [14.5, -67.9, 1.571]];
 /** Stacks of crates: x, z, turn. */ export const CRATES7: [number, number, number][] = [[72, 74, 0.4], [66, 80, 1.3], [45, 54.5, 0.3], [36, 70, 1.5], [27.5, 60, 0.7], [11, 33, 0.3], [-1, 44, 1.2], [-9, 34, 0.8], [8, 28, 1.5], [-33, -57, 1.2], [-28, -66, 0.3], [-15, -55.5, 0.9]];
 export const BOXES7: [number, number, number][] = [[73.4, 74.8, 1.1], [46.4, 55.2, 1.2], [12.4, 33.8, 0.5], [-0.4, 45.4, 0.2], [-29.4, -65, 0.6]];
 export const DRUMS7: V2[] = [[62.6, 70, ], [63.3, 69.5], [48.8, 63.4], [-3.4, 31], [-2.7, 30.5], [-3.6, 30.2], [15, 45.6], [-36, -61], [-36.6, -60.4], [79, -79.5], [79.8, -79]] as unknown as V2[];

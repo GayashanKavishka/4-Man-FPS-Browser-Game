@@ -16,6 +16,7 @@
     "assets:flash": "node scripts/assets/flash.mjs",
     "assets:map": "node scripts/assets/map.mjs",
     "assets:shots": "node scripts/assets/shots.mjs",
+    "assets:trailer": "node scripts/assets/trailer.mjs",
     "assets:reload": "node scripts/assets/reload.mjs",
     "assets:music": "node scripts/assets/music.mjs",
     "assets:voices": "node scripts/assets/voices.mjs"

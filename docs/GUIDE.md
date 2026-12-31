@@ -221,7 +221,7 @@ It ends without saying what became of Lalith and Anil, and with a joke in the st
 2. **Three posts**, as Saradiyal: the ambush, the roadblock and the depot, each with several groups of men. Lalith leads.
 3. **The armoured gunner** (scene, then a fight with a health bar): Lalith goes on alone; Saradiyal and Galta stay. Concrete slabs stop his bullets, but he walks towards you. He cannot shoot while he puts in a new belt. The game does not say where he can be hurt. (Spoiler: only his legs have no steel.) Three boxes of ammunition stand in the yard, and there is a checkpoint at half his health.
 4. **The way up**, as Lalith, alone, and **General Anil** (scene).
-5. **The motorcycle**: Anil waits for the barrier at the bridge. Stop his men, then shoot his tyre before he is across. Once his men are down the barrier opens within seconds.
+5. **The motorcycle**: Anil waits at a steel gate in the middle of the bridge. While his men stand (four, then two more) no bullet stops him and the clock runs on. Once they are down the gate begins to open: go onto the bridge and shoot his tyre before he is across.
 6. **The bridge** (scene), then fists: left button hits, right button guards, a guard at the last moment stuns him. A guard does not stop a blow with both arms; step back.
 7. **The control room**: the second fight. Halfway through he starts the missile, and a clock of 80 seconds runs. Then the lever, and what follows.
 
@@ -289,6 +289,7 @@ Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hal
 | `npm run check` | Type-check, unit tests and production build |
 | `node scripts/opening.mjs [seconds ...]` | Pictures of the menu and the opening scene, in `test-output/` |
 | `npm run assets:shots` | Takes the pictures of the README again (needs the dev server). Names pick single ones, for example `-- m4_ship` |
+| `npm run assets:trailer` | Films the trailer (1:50) in the game itself and saves it as `trailer/4-MAN-trailer.mp4`; needs `npm run dev`. `npm run assets:trailer cut` only cuts it again |
 | `npm run assets:map` | Draws the flight down from the satellite for the beginning of the game. `-- look` only makes a sheet of it |
 | `npm run assets:flash` | Films the scene from Mission 6 for the beginning of the game (needs the dev server). `-- look` only makes a sheet of them |
 | `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server). With `-- tease` it renders the music of all missions from `scripts/assets/tease.ts` instead |

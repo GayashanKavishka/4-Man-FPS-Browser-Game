@@ -14,7 +14,7 @@ export const STAGES7: Record<Stage7Id, Stage7> = {
   fall: { objective: 'Stop him', detail: '', next: 'climb', scene: true, done: never },
   climb: { objective: 'Get to the missile', detail: 'You are Lalith now. Fight your way up the hill', next: 'general', done: (f) => f.left === 0 && f.there },
   general: { objective: 'General Anil', detail: '', next: 'chase', scene: true, done: never },
-  chase: { objective: 'Do not let Anil cross the bridge', detail: 'Stop his men, then shoot the tyre of his motorcycle', next: 'tackle', done: (f) => f.down && f.left === 0 && f.there },
+  chase: { objective: 'Do not let Anil cross the bridge', detail: 'He waits at the gate on the bridge. Stop his men first', next: 'tackle', done: (f) => f.down && f.left === 0 && f.there },
   tackle: { objective: 'General Anil', detail: '', next: 'fists', scene: true, done: never },
   fists: { objective: 'Beat Anil', detail: 'Left button: hit. Right button: guard. S: step back', next: 'escape', done: (f) => f.anil <= BREAK },
   escape: { objective: 'General Anil', detail: '', next: 'room', scene: true, done: never },

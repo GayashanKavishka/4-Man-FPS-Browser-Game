@@ -3,3 +3,4 @@ dist
 .asset-cache
 *.log
 test-output
+trailer/
