@@ -39,7 +39,7 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | F | Get in the helicopter, at its open door, in the jeep, or back on the motorcycle |
 | W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
 | R (on the motorcycle) | Put it back on the road |
-| F, Q, G (mission 5) | Take a guard down from behind; listen through the walls; drag a body. See [Mission 5](#mission-5-the-captive) |
+| F, Q, G (mission 5) | Take a guard down from behind; listen through the walls; take a body by the feet and drag it (walk backwards, or turn round and pull it behind you). See [Mission 5](#mission-5-the-captive) |
 | Right button, wheel or Q, Shift (sniper rifle, mission 6) | Telescope, 5x or 10x, hold your breath |
 | Esc | Pause |
 
@@ -71,7 +71,7 @@ Spotted deer and hares live beside the trail. They run from people and gunfire a
 
 ### The ending
 
-The mission opens with a live scene of about 40 seconds: two relaxed guards on patrol, two shots, then the four men rise from the bushes and step out from behind trees, and Captain Lalith's briefing. Space skips all of it. The main menu shows the four men and plays the theme music, which starts at the first click or key press because browsers do not allow sound before that. Settings has a switch for the menu music.
+**New game** begins on a black screen, for about 50 seconds: one line of words, a short scene from Mission 6 (the four in the jeep, the armoured car behind them, and an explosion; it does not tell who set it off; filmed in the game itself, `public/assets/intro/flash.mp4`, with its sounds in `src/mission/flash.json`), "some days earlier", three more lines, the title, and about eleven seconds from a satellite: down to Sri Lanka, on to the northern jungle, with the place, day and time typed over it and three calls on the radio, until the picture becomes the real jungle of the game (`public/assets/intro/map.mp4`; its words and times are in [src/mission/satellite.ts](src/mission/satellite.ts)). The words and their times are at the top of [src/mission/Mission.ts](src/mission/Mission.ts); the music is cut to them. Then comes a live scene of about 45 seconds: two relaxed guards on patrol, two shots, then the four men rise from the bushes and step out from behind trees, each with his name while the moment slows down, and Captain Lalith's briefing. Space skips the beginning, and a second time the scene. A saved game continues without them. The main menu shows the four men and plays the theme music, which starts at the first click or key press because browsers do not allow sound before that. Settings has a switch for the menu music.
 
 At the landing zone Captain Lalith calls the helicopter. You hold the clearing for 90 seconds against attacks from the west, north and south, then run to the open door and press F. The closing scene is played live in the game, not as a video, and Space skips it. Timing, flight path and camera shots are in [src/mission/Extraction.ts](src/mission/Extraction.ts); the attacks are the `WAVES` list in [src/mission/Mission.ts](src/mission/Mission.ts).
 
@@ -286,7 +286,9 @@ Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hal
 |---|---|
 | `npm run check` | Type-check, unit tests and production build |
 | `node scripts/opening.mjs [seconds ...]` | Pictures of the menu and the opening scene, in `test-output/` |
-| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server). With `-- tease` it renders the music of Missions 5 and 6 from `scripts/assets/tease.ts` instead |
+| `npm run assets:map` | Draws the flight down from the satellite for the beginning of the game. `-- look` only makes a sheet of it |
+| `npm run assets:flash` | Films the scene from Mission 6 for the beginning of the game (needs the dev server). `-- look` only makes a sheet of them |
+| `npm run assets:music` | Renders the menu theme from `scripts/assets/theme.ts` (needs the dev server). With `-- tease` it renders the music of all missions from `scripts/assets/tease.ts` instead |
 | `node scripts/camps.mjs` | Pictures of the small camp and both briefings, in `test-output/` |
 | `node scripts/features.mjs` | Pictures of the pistol, lying down, the animals and the tents, in `test-output/` |
 | `node scripts/ending.mjs [seconds ...]` | Pictures of the landing and every shot of the closing scene, in `test-output/` |

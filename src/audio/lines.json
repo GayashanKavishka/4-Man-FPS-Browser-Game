@@ -1,4 +1,7 @@
 {
+  "sat1": { "who": "Base", "si": "බේස් එකෙන් කතා කරන්නේ. ලලිත් සර්, ඔයාලා තැනට ආවද?", "en": "This is base. Captain Lalith, are you in position?" },
+  "sat2": { "who": "Lalith", "si": "ඔව්. හතර දෙනාම තැනේ ඉන්නවා.", "en": "Yes. All four of us are in position." },
+  "sat3": { "who": "Base", "si": "හරි සර්. දැන් ඉඳන් රේඩියෝ එක නිශ්ශබ්දයි.", "en": "Good, sir. Radio silence from now on." },
   "guard1": { "who": "GuardA", "si": "අද නම් මොකුත් නෑ වගේ.", "en": "Looks like nothing is happening today." },
   "guard2": { "who": "GuardB", "si": "මේ කැලේට කවුද එන්නේ? බය වෙන්න එපා.", "en": "Who would come to this jungle? Don't worry." },
   "guard3": { "who": "GuardA", "si": "ඒක තමයි. ඉවර වෙලා ගිහින් තේ එකක් බොමු.", "en": "True. When we finish, let's go and have some tea." },

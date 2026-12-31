@@ -13,6 +13,8 @@
     "assets:download": "node scripts/assets/download.mjs",
     "assets:build": "node scripts/assets/build.mjs",
     "assets:sfx": "node scripts/assets/sfx.mjs",
+    "assets:flash": "node scripts/assets/flash.mjs",
+    "assets:map": "node scripts/assets/map.mjs",
     "assets:reload": "node scripts/assets/reload.mjs",
     "assets:music": "node scripts/assets/music.mjs",
     "assets:voices": "node scripts/assets/voices.mjs"
