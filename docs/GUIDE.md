@@ -270,7 +270,7 @@ Medium and Low were measured before the team was reduced to four.
 
 Mission 2 on High: main street 105 / 87, market square fight 78 / 56, school 70 / 53, bikes 81 / 62, armoured car 88 / 70.
 
-On the laptop's built-in Intel graphics the same scene runs at about 8 fps on High and 20 on Low. Laptops with two GPUs often leave the browser on the built-in one; the main menu warns when that happens. To fix it, open Windows Settings > System > Display > Graphics, add your browser, choose High performance, and restart the browser.
+On the laptop's built-in Intel Iris Xe graphics (1080p) the measured places in missions 1 to 7 average about 44 to 75 fps on Low and 40 to 58 on Medium; the thick jungle at the start of mission 1 is the slowest. The game picks Low by itself on built-in graphics, and it shrinks the picture a little when the frame rate drops. Older chips (Intel UHD) were not measured and will be slower. Laptops with two GPUs often leave the browser on the built-in one; the main menu warns when that happens. To fix it, open Windows Settings > System > Display > Graphics, add your browser, choose High performance, and restart the browser.
 
 Resolution drops automatically when the frame rate sags. Change the preset in Settings; it applies after a reload.
 
@@ -305,7 +305,9 @@ Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hal
 | `node scripts/shot.mjs a=tools/bikes.html?no=1` | One of the four motorcycles with its crew (`no=1` to `4`), in `test-output/` |
 | `node scripts/gait.mjs name [set=a] [set=b] [set=c]` | Film strips of walking, running, crouching and kneeling, with measured foot sliding, in `test-output/` |
 | `node scripts/moves.mjs` | Pictures of the same movements in the game |
-| `node scripts/perf-game.mjs [town, riders, ship, jail, last or zero] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4, `jail` for mission 5, `last` for mission 6, `zero` for its launch site); run it alone |
+| `node scripts/perf-game.mjs [town, riders, ship, jail, last or zero] high` | Frame rate with the full game running (`town` for mission 2, `riders` for mission 3, `ship` for mission 4, `jail` for mission 5, `last` for mission 6, `zero` for its launch site); run it alone. `GPU=intel` measures the built-in graphics of a laptop that has two chips, `SIZE=1366x768` another screen, `ONLY=overlook,combat` just those places |
+| `node scripts/film.mjs low medium` | How smoothly the filmed scenes at the start of mission 1 run (`GPU=intel` as above); run it alone |
+| `node scripts/sound.mjs` | How loud the loudest fights get, whether the sound is cut off, and how much processor time it takes |
 
 ## Known limitations
 
