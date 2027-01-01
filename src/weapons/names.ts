@@ -1,0 +1,3 @@
+import type { GunKind } from './weaponState';
+/** What the guns are called on the screen: the real gun each model looks most like. Names only: the models are our own, without makers' marks. The plain text in missions, menus and docs uses the same names. */
+export const GUNS: Partial<Record<GunKind, { name: string; kind: string }>> = { rifle: { name: 'M4A1', kind: 'Carbine, automatic' }, pistol: { name: 'Glock 19', kind: 'Pistol, silenced' }, captured: { name: 'AK-47', kind: 'Enemy rifle, automatic' }, sniper: { name: 'M110', kind: 'Sniper rifle, silenced' }, rocket: { name: 'RPG-7', kind: 'Rocket launcher' }, door: { name: 'M2 Browning', kind: 'Machine gun' } };

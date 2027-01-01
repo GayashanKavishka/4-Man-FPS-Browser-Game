@@ -11,7 +11,7 @@ export interface Stage { id: StageId; objective: string; detail: string; next: S
 export const STAGES: Record<StageId, Stage> = {
   insertion: { id: 'insertion', objective: 'Mission briefing', detail: 'Listen to Captain Lalith', next: 'trek', done: (f) => f.cinematicDone },
   trek: { id: 'trek', objective: 'Follow Captain Lalith', detail: 'Move through the jungle with the squad', next: 'gate', done: (f) => f.captainAtEnd && f.playerNearCaptain },
-  gate: { id: 'gate', objective: 'Take down the guards', detail: 'Press 2 for the silenced pistol', next: 'recon', done: (f) => f.gateAlive === 0 },
+  gate: { id: 'gate', objective: 'Take down the guards', detail: 'Press 2 for the silenced Glock 19', next: 'recon', done: (f) => f.gateAlive === 0 },
   recon: { id: 'recon', objective: 'Take cover before the small camp', detail: 'Follow the captain and get behind the logs', next: 'outpost', done: (f) => f.briefingDone },
   outpost: { id: 'outpost', objective: 'Clear the small camp', detail: 'Take down every enemy with your team', next: 'approach', done: (f) => f.outpostAlive === 0 },
   approach: { id: 'approach', objective: 'Follow Captain Lalith', detail: 'Move on towards the main camp', next: 'contact', done: (f) => f.captainAtEnd && f.playerNearCaptain },

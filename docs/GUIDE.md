@@ -28,9 +28,9 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 |---|---|
 | W A S D, mouse | Move, look |
 | Left / right mouse | Fire / aim |
-| 1 / 2, or Q or mouse wheel | Rifle / silenced pistol. With the rocket launcher, Q and the wheel switch between it and the rifle |
-| 4 | Enemy rifle, when you have taken one (hold G at a fallen enemy) |
-| 3 | Rocket launcher, once Captain Lalith has handed it to you (mission 2) |
+| 1 / 2, or Q or mouse wheel | M4A1 carbine / silenced Glock 19. With the RPG-7, Q and the wheel switch between it and the M4A1 |
+| 4 | AK-47, when you have taken one (hold G at a fallen enemy) |
+| 3 | RPG-7, once Captain Lalith has handed it to you (mission 2) |
 | R | Reload |
 | Shift | Sprint |
 | C | Crouch (toggle) |
@@ -42,7 +42,7 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
 | R (on the motorcycle) | Put it back on the road |
 | F, Q, G (mission 5) | Take a guard down from behind; listen through the walls; take a body by the feet and drag it (walk backwards, or turn round and pull it behind you). See [Mission 5](#mission-5-the-captive) |
-| Right button, wheel or Q, Shift (sniper rifle, mission 6) | Telescope, 5x or 10x, hold your breath |
+| Right button, wheel or Q, Shift (M110 sniper rifle, mission 6) | Telescope, 5x or 10x, hold your breath |
 | Esc | Pause |
 
 Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
@@ -56,6 +56,8 @@ Every checkpoint is saved in the browser's local storage, one save at a time. It
 ## Mission 1: Silent Arrival
 
 Insertion, jungle trek, two guards at the stream, a small camp at the old storehouse, two more guards, the ridge above the main camp, the main camp, recover the records, extraction, hold the landing zone, get in the helicopter. Each stage is a checkpoint. The guards before each camp and everyone in the small camp must be taken down before the team moves on. Before each camp the team gets behind cover and Captain Lalith explains the plan: until he has finished (Space skips) nobody can fire and no enemy notices you. At the camp the captain leads you round the quiet left side, then covers you while you go to the hut. If you head for the right side instead, he follows your choice: quicker and louder. If shooting starts, he pushes towards the hut. Disabling the radio in the hut prevents reinforcements.
+
+Mission 1 also teaches the controls. A tip with its key appears only when it is needed (guards near, nearly empty, badly hit), goes away once you do it, and never comes for something you already do. Settings has a switch for it. The code is in [src/mission/tips.ts](../src/mission/tips.ts).
 
 An enemy who fires from more than 25 m away, or from behind leaves, gets a red outline while he is shooting. It does not show through walls or tree trunks.
 
