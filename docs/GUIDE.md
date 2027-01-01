@@ -45,13 +45,33 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | Right button, wheel or Q, Shift (M110 sniper rifle, mission 6) | Telescope, 5x or 10x, hold your breath |
 | Esc | Pause |
 
-Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
+Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen when a mission starts (the button at the top right of every menu, or Settings, turns this on and off) and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
 
 ## Menu and saved progress
 
 **Continue** appears when there is a saved checkpoint. **New game** starts Mission 1. **Missions** starts any mission directly; all are always open. After Missions 1 and 2 the results screen counts down 12 seconds, then the next mission loads, shows its briefing and starts by itself. The browser hands over the mouse only after a click, so click once during the opening scene; if you don't, the game waits when the scene ends.
 
 Every checkpoint is saved in the browser's local storage, one save at a time. It stays on that browser and computer, and clearing the site's data removes it. Only one mission's map is loaded at a time, so changing mission reloads the page and shows a briefing (except in the middle of Mission 6). The code is in [src/state/save.ts](../src/state/save.ts).
+
+## Difficulty, stars and advice
+
+**New game** asks for Easy, Normal or Hard; Settings changes it at any time, also in the middle of a mission.
+
+| | Easy | Normal | Hard |
+|---|---|---|---|
+| Damage you take | 60% | 100% | 125% |
+| Men firing at you at the same time | one fewer (at least one) | 3 in Mission 1, otherwise 2 | one more |
+| Seconds without a hit before you recover | 2.5 | 4 | 6 |
+| How fast they notice you | 70% | 100% | 135% |
+| Rifle rounds on a fallen enemy | 45 | 30 | 20 |
+| Damage to the doctor, the helicopter and your boat | 70% | 100% | 125% |
+| Rockets for the armoured car of Mission 2 | 3 | 4 | 4 |
+
+On a vehicle there is no cover to choose, so Hard takes only 110% there and you recover after 4 seconds. Enemies can take the same and come in the same numbers on all three. After three failures at one checkpoint the game offers one step easier. The numbers are in [src/state/mode.ts](../src/state/mode.ts).
+
+**Stars.** Each mission gives up to three: for headshots, for silence (or accuracy, in Missions 3 and 4), and for falling rarely. Mission 5 counts being seen, cameras and bodies, and the secret papers instead. A retry from a checkpoint is a new chance to stay unseen. The best result shows in the mission list. The rules are in [src/state/stars.ts](../src/state/stars.ts).
+
+**Incoming fire.** A red arc shows where a hit came from and keeps pointing there while you turn; a thin white one shows shots that only just miss. After a death the screen gives one piece of advice that fits how it happened ([src/mission/hints.ts](../src/mission/hints.ts)).
 
 ## Mission 1: Silent Arrival
 
@@ -299,6 +319,7 @@ Mission 5 on High: cell 83 / 72, corridor 88 / 59, canteen 88 / 56, entrance hal
 | `node scripts/features.mjs` | Pictures of the pistol, lying down, the animals and the tents, in `test-output/` |
 | `node scripts/ending.mjs [seconds ...]` | Pictures of the landing and every shot of the closing scene, in `test-output/` |
 | `node scripts/play.mjs [name ...]` | Browser play-tests (needs `npm run dev` and Chrome) |
+| `node scripts/crackle.mjs` | Plays loud places in real time and counts holes in the sound, which are heard as crackling (`GPU=intel`, `Q=low`) |
 | `node scripts/lock.mjs` | Starts missions on the real page, with and without a click, and checks the mouse and full screen |
 | `node scripts/shot.mjs a=tools/face.html "b=tools/face.html?v=jeep"` | Close-ups of the faces (`?open=1` opens the mouths) and of the jeep with its crew, in `test-output/` |
 | `node scripts/prod.mjs` | Loads the production build and plays into the mission with real input |

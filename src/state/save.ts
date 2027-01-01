@@ -1,7 +1,7 @@
 /** Progress kept in the browser. One mission is loaded per page: choosing the other one reloads the page with a note of what to start. */
 export type MissionId = 1 | 2 | 3 | 4 | 5 | 6 | 7; export type StartMode = 'new' | 'continue';
 export interface Checkpoint { stage: string; pos: readonly [number, number]; yaw: number; ammo: number; reserve: number; pistol: [number, number]; /** rounds in and for a rifle taken from an enemy, if he has one */ captured?: [number, number]; /** hand grenades left, or bottles to throw in mission 5 */ grenades?: number; /** what he has found and done on the way (mission 5) */ items?: string[] }
-export interface SavedStats { time: number; shots: number; hits: number; headshots: number; kills: number; stealth: boolean; deaths: number }
+export interface SavedStats { time: number; shots: number; hits: number; headshots: number; kills: number; stealth: boolean; deaths: number; noticed?: boolean; mode?: 'easy' | 'normal' | 'hard' }
 export interface SaveData { v: 1; mission: MissionId; label: string; cp: Checkpoint; stats: SavedStats; /** when it was written, in ms */ at: number }
 export const MISSIONS: Record<MissionId, { title: string; place: string; text: string; tips: string }> = {
   1: { title: 'Silent Arrival', place: 'Northern jungle, 05:40', text: 'You are Corporal Saradiyal. Follow Captain Lalith through the jungle with Sergeants Hakka and Galta, find the terrorist camp, and bring back their documents.', tips: 'The pistol is silent, but a body that is seen starts a search. Hold E over a fallen enemy to take his ammunition, or G to take his AK-47.' },

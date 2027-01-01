@@ -1,0 +1,6 @@
+import { useEffect, useState } from 'react'; import { HOST } from '../state/save'; import { useSettings } from '../state/store';
+/** Whether the game fills the screen, and the switch for it. The choice is kept: starting a mission goes full screen only if he wants it. The browser allows it only right after a click. */
+export function useFull() { const D = HOST.document, [on, setOn] = useState(!!D.fullscreenElement); useEffect(() => { const f = () => setOn(!!D.fullscreenElement); D.addEventListener('fullscreenchange', f); return () => D.removeEventListener('fullscreenchange', f); }, []);
+  const flip = async () => { const to = !D.fullscreenElement; useSettings.getState().set({ full: to }); try { if (to) await D.documentElement.requestFullscreen(); else await D.exitFullscreen(); } catch { /* the browser said no */ } }; return { on, flip, can: !!D.fullscreenEnabled }; }
+/** In the corner of every menu. */
+export function FullButton() { const { on, flip, can } = useFull(); return can ? <button className="full" onClick={() => void flip()}><svg viewBox="0 0 24 24"><path d={on ? 'M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6' : 'M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6'} /></svg>{on ? 'Exit full screen' : 'Full screen'}</button> : null; }

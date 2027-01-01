@@ -59,7 +59,7 @@ export class Mission7 extends SceneMission { override stage: Stage7Id = 'drive';
   private mix(combat: boolean) { const g = this.g; if (!this.tune) return; void g.audio.cue(this.tune, this.loud * (this.tune === 'raid' && !combat ? 0.6 : 1) * (g.dialogue.current ? 0.62 : 1) * (g.player.alive ? 1 : 0.35)); }
   onKill(_e: Enemy, _team: string) { this.kills++; }
   // ---- Play
-  update(dt: number) { const g = this.g, P = g.player, id = this.stage; this.dt = dt; if (g.phase !== 'playing') return; this.t += dt; const combat = g.enemies.engaged.length > 0; this.mix(combat); if (!P.alive) { if (G().prompt) setG({ prompt: null }); return; } if (P.pos.y < TOP - 9 && P.pos.y < -5) { P.hurt(500, P.pos); return; }
+  update(dt: number) { const g = this.g, P = g.player, id = this.stage; this.dt = dt; if (g.phase !== 'playing') return; this.t += dt; const combat = g.enemies.engaged.length > 0; this.mix(combat); if (!P.alive) { if (G().prompt) setG({ prompt: null }); return; } if (P.pos.y < TOP - 9 && P.pos.y < -5) { P.hurt(500, P.pos, 'fall'); return; }
     let best: Use | null = null; if (id === 'wreck' || id === 'block' || id === 'depot' || id === 'climb' || id === 'chase') this.battle(id, dt, combat); if (id === 'boss') best = this.duel(dt); else if (id === 'chase') this.chase(dt); else if (id === 'fists' || id === 'room') this.box(dt); else if (id === 'clock') best = this.stopIt(dt); if (this.stage !== id || g.phase !== 'playing') return; if (P.gun !== 'fists') best ??= this.body(); this.use(best, dt);
     const next = advance7(id, this.facts); if (next !== id) this.go(next); }
   /** Men at a post: the second group, and nobody hides for ever. */

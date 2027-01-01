@@ -17,5 +17,5 @@ export class Grenades { private list: Nade[] = []; private dots: T.InstancedMesh
   private burst(p: T.Vector3) { const g = this.g, P = g.player, R = GRENADE.radius, o = p.clone().add(new T.Vector3(0, 0.25, 0)); g.fx.explosion(p); if (LEVEL === 4) g.fx.fireball(p.clone().add(new T.Vector3(0, 0.4, 0)), 0.2, false); g.audio.boom(p); g.player.rattle(1.5 * Math.max(0, 1 - P.pos.distanceTo(p) / 40)); let hit = 0, down = 0;
     for (const e of g.enemies.list) { if (!e.alive) continue; const c = e.s.centre(), d = c.distanceTo(p); if (d > R) continue; const open = g.phys.clear(o, c) || g.phys.clear(o, e.s.eye()), dmg = (GRENADE.damage * (1 - d / R) + 25) * (open ? 1 : 0.6); hit++; if (e.damage(dmg, P.pos, c.sub(p).setY(0.7).normalize())) { down++; g.stats.kills++; g.mission.onKill(e, 'player'); } }
     for (const t of g.targets) t.blast?.(p); g.noise(p, 90, true); if (hit) { setG({ hit: { k: performance.now(), kill: down > 0, head: false } }); g.audio.hit(down > 0, false); } if (down > 1) setG({ toast: { text: `${down} enemies down with one grenade`, key: performance.now() } });
-    const c = P.chest(), d = c.distanceTo(p); if (d < 5 && !P.ride) P.hurt(95 * (1 - d / 5) * (g.phys.clear(o, c) ? 1 : 0.3), p); }
+    const c = P.chest(), d = c.distanceTo(p); if (d < 5 && !P.ride) P.hurt(95 * (1 - d / 5) * (g.phys.clear(o, c) ? 1 : 0.3), p, 'blast'); }
 }
