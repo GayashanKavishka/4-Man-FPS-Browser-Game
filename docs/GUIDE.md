@@ -243,8 +243,8 @@ It ends without saying what became of Lalith and Anil, and with a joke in the st
 2. **Three posts**, as Saradiyal: the ambush, the roadblock and the depot, each with several groups of men. Lalith leads.
 3. **The armoured gunner** (scene, then a fight with a health bar): Lalith goes on alone; Saradiyal and Galta stay. Concrete slabs stop his bullets, but he walks towards you. He cannot shoot while he puts in a new belt. The game does not say where he can be hurt. (Spoiler: only his legs have no steel.) Three boxes of ammunition stand in the yard, and there is a checkpoint at half his health.
 4. **The way up**, as Lalith, alone, and **General Anil** (scene).
-5. **The motorcycle**: Anil waits at a steel gate in the middle of the bridge. While his men stand (four, then two more) no bullet stops him and the clock runs on. Once they are down the gate begins to open: go onto the bridge and shoot his tyre before he is across.
-6. **The bridge** (scene), then fists: left button hits, right button guards, a guard at the last moment stuns him. A guard does not stop a blow with both arms; step back.
+5. **The bridge**: Anil waits at a steel barrier in the middle of the bridge. Stop all his men (four, then two more) before it opens; bullets do nothing to him or his motorcycle. When the last man is down he gets off and draws a pistol (scene). Lalith wants him alive: hide behind the concrete block (C) until his 36 rounds are gone. Each hit on his vest drives him down and makes him waste rounds, so shooting back ends it sooner.
+6. **Hand to hand**: with the pistol empty Anil runs through the barrier, Lalith catches him and takes a punch and a kick (scene). Then fists: left button hits, right button guards, a guard at the last moment stuns him. A guard does not stop a blow with both arms; step back.
 7. **The control room**: the second fight. Halfway through he starts the missile, and a clock of 80 seconds runs. Then the lever, and what follows.
 
 | Part | Code |
@@ -254,6 +254,7 @@ It ends without saying what became of Lalith and Anil, and with a joke in the st
 | The armoured gunner (`GIANT`: health, belt, damage, speed) and Galta beside you | [src/mission/Juggernaut.ts](../src/mission/Juggernaut.ts) |
 | The fist fights (`BLOWS`, `HITS`) | [src/mission/Brawl.ts](../src/mission/Brawl.ts); the player's arms and his blows as key frames (`MOVES`): [src/player/fists.ts](../src/player/fists.ts) |
 | Anil's motorcycle | [src/mission/Runaway.ts](../src/mission/Runaway.ts) |
+| Anil with his pistol (`PISTOL`: rounds, harm, spread) | [src/mission/LastStand.ts](../src/mission/LastStand.ts) |
 | The explosion, the barrier, the army | [src/mission/Siege.ts](../src/mission/Siege.ts) |
 | Plan and look of the map | [src/world/launch.ts](../src/world/launch.ts), [src/world/launchBuild.ts](../src/world/launchBuild.ts) |
 
