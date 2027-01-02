@@ -35,7 +35,12 @@ export interface Wall { /** along x or along z */ x: boolean; at: number; a: num
 export const WALLS: Wall[] = [{ x: true, at: SCHOOL.z1, a: 4.5, b: 30.5, doors: [17.5], outer: true }, { x: true, at: SCHOOL.z0, a: 4.5, b: 30.5, doors: [23.5], outer: true }, { x: false, at: 4.5, a: -46.5, b: -30.5, doors: [], outer: true }, { x: false, at: 30.5, a: -46.5, b: -30.5, doors: [], outer: true },
   { x: true, at: -36.5, a: 4.5, b: 14.5, doors: [10.5] }, { x: true, at: -36.5, a: 20.5, b: 30.5, doors: [25.5] }, { x: false, at: 14.5, a: -36.5, b: -30.5, doors: [-33.5] }, { x: false, at: 20.5, a: -36.5, b: -30.5, doors: [-33.5] },
   { x: true, at: -40.5, a: 4.5, b: 30.5, doors: [7.5, 17.5, 23.5] }, { x: false, at: 12.5, a: -46.5, b: -40.5, doors: [-43.5] }, { x: false, at: 21.5, a: -46.5, b: -40.5, doors: [] }, { x: false, at: 25.5, a: -46.5, b: -40.5, doors: [-43.5] }];
-/** Metres to the nearest building or the school's compound; negative inside. */ export const houseDist = (x: number, z: number) => { let b = Math.max(1.5 - x, x - 33.5, -54.5 - z, z + 25.5); for (const h of HOUSES) b = Math.min(b, Math.max(Math.abs(x - h.x) - h.w / 2, Math.abs(z - h.z) - h.d / 2)); return b; };
+/** Metres to the nearest building or the school's compound; negative inside. */ export const houseDist = (x: number, z: number) => { let b = Math.max(1.5 - x, x - 33.5, -54.5 - z, z + 25.5); /* the generator's shed */ b = Math.min(b, Math.max(Math.abs(x - GENSET[0]) - 2.6, Math.abs(z - GENSET[1]) - 2)); for (const h of HOUSES) b = Math.min(b, Math.max(Math.abs(x - h.x) - h.w / 2, Math.abs(z - h.z) - h.d / 2)); return b; };
 /** Where the doctor is tied up. */ export const HOSTAGE: V2 = [7.4, -44.6];
 export const inSchool = (x: number, z: number, m = 0) => x > SCHOOL.x0 - m && x < SCHOOL.x1 + m && z > SCHOOL.z0 - m && z < SCHOOL.z1 + m;
 /** Where the jeep lets them out, and where it picks them up. */ export const DROP: V2 = [1.5, 86], PICKUP: V2 = [3, -92];
+/** The flat roof north-east of the square: its edges, the height of its floor, the sniper's place behind steel plates in the south-west corner, and the ladder on the east wall. */
+export const ROOF = { x0: 14.5, x1: 27, z0: -11, z1: -0.8, y: TOWN_H + 6.63, nest: [15.3, -1.7] as V2, /** behind the sandbags on the west edge */ wall: [15.55, -4.5] as V2, foot: [27.75, -6] as V2, top: [25.9, -6] as V2 };
+/** The opening in its western parapet, between the sandbags: north and south end. */ export const LOOP = [-6.9, -5.7] as const;
+export const onRoof = (x: number, z: number) => x > ROOF.x0 && x < ROOF.x1 && z > ROOF.z0 && z < ROOF.z1;
+/** The generator that feeds the school, in the yard behind the houses west of it. */ export const GENSET: V2 = [-10.5, -46];

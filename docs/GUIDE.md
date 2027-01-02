@@ -42,7 +42,8 @@ Open http://localhost:5188 and choose **New game**. For a production build: `npm
 | W S, A D, Space (on the motorcycle) | Faster, brake and reverse, steer, emergency brake. The mouse looks around |
 | R (on the motorcycle) | Put it back on the road |
 | F, Q, G (mission 5) | Take a guard down from behind; listen through the walls; take a body by the feet and drag it (walk backwards, or turn round and pull it behind you). See [Mission 5](#mission-5-the-captive) |
-| Right button, wheel or Q, Shift (M110 sniper rifle, mission 6) | Telescope, 5x or 10x, hold your breath |
+| Right button, wheel or Q, Shift (M110 sniper rifle, missions 2 and 6) | Telescope, 5x or 10x, hold your breath |
+| W, S, Shift (on the ladder, mission 2) | Up, down, slide down |
 | Esc | Pause |
 
 Browsers reserve Ctrl+W for closing the tab. The game goes fullscreen when a mission starts (the button at the top right of every menu, or Settings, turns this on and off) and asks the browser to pass the key through, which Chrome and Edge support. Elsewhere Ctrl+W may close the tab; lying down uses the same key.
@@ -101,15 +102,19 @@ At the landing zone Captain Lalith calls the helicopter. You hold the clearing f
 
 ## Mission 2: The Old School
 
-Captain Lalith and Saradiyal arrive by jeep while Lalith explains the task: Doctor Nimal is held in the old school. Then: walk to the town, two guards at its edge, the main street with a man on a balcony, a scene in which you overhear two guards, the market square, the school, the rescue, the way back to the jungle road, the jeep, the bikes and the armoured car.
+Captain Lalith and Saradiyal arrive by jeep while Lalith explains the task: Doctor Nimal is held in the old school. Then: walk to the town, two guards at its edge, the main street with a man on a balcony, a scene in which you overhear two guards, the market square, the sniper, the fight for the square, the generator, the school, the rescue, the way back to the jungle road, the jeep, the bikes and the armoured car.
 
 - While the captain leads you forward nobody notices the team, unless you fire or run ahead of him.
+- **The sniper** watches the square from a roof. His lens flashes while he aims (about two seconds in the open), and after each shot he needs a moment: that is the time to run. Lalith keeps him busy from behind a corner. Six men guard the ways round to a ladder on the far side of his house (F climbs). Once on the roof, he has not heard you.
+- **His rifle** (an M110, as in Mission 6) is then yours for one job: the fight for the square. Fifteen men attack in four groups, from the west street and the main street, and work their way from cover to cover towards Lalith, who fights from below. They do not know about you until your first round. After it they get down when one of them falls, and fire at the roof as well: shoot over the sandbags, then crouch (C). The sniper's own place behind the steel plates works too (crouch to fire, lie down with left Ctrl to hide), and so does the opening in the wall between the sandbags, lying down. Keys 1, 2 and 3 change between the M4A1, the Glock 19 and the M110. If one of them gets within 6.5 m of Lalith and is left alone for a few seconds, the mission fails. Lalith cannot win this fight without you.
+- **The ladder** is climbed by hand: W up, S down, Shift slides down. The guards at the generator hear only its engine, and notice nobody on the roof.
+- **The generator** in the yard behind the houses feeds the school. Four guards: if they notice you, you have 30 seconds to silence them. With the power cut the school is dark and its guards notice you more slowly (60%).
 - **Inside the school** use the silenced pistol. If a guard notices you, you have 30 seconds: silence everyone who knows, or reach the doctor, or the mission fails.
 - **The doctor** follows you out and has his own health bar. He recovers when he is not under fire.
 - **In the jeep** you stand in the back. Shooting a bike's driver stops the bike. C ducks and makes you harder to hit.
 - **The armoured car** ignores bullets and takes four rockets. It swerves and fires long bursts, so duck between shots. Two pairs of bikes join it, and the mission ends only when all of them are stopped as well: switch to the rifle (1) for them and back to the launcher (3). Lalith hands over more when you run out.
 
-The stages are in [src/mission/stages2.ts](../src/mission/stages2.ts), the events in [src/mission/Mission2.ts](../src/mission/Mission2.ts), the vehicles' behaviour in [src/mission/Convoy.ts](../src/mission/Convoy.ts) and the map in [src/world/town.ts](../src/world/town.ts). In development, `?m=2` in the address opens this mission directly.
+The stages are in [src/mission/stages2.ts](../src/mission/stages2.ts), the events in [src/mission/Mission2.ts](../src/mission/Mission2.ts), the sniper and the fight for the square, with their numbers, in [src/mission/Rooftop.ts](../src/mission/Rooftop.ts), the vehicles' behaviour in [src/mission/Convoy.ts](../src/mission/Convoy.ts) and the map in [src/world/town.ts](../src/world/town.ts). In development, `?m=2` in the address opens this mission directly.
 
 ## Mission 3: Iron Riders
 
