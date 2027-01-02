@@ -1,5 +1,7 @@
 import type { MissionId } from '../state/save';
-/** What hit the player. */ export type Blow = 'bullet' | 'blast' | 'crash' | 'fist' | 'shove' | 'fall' | 'sniper' | 'mine';
+/** What hit the player. */ export type Blow = 'bullet' | 'blast' | 'crash' | 'fist' | 'shove' | 'fall' | 'sniper' | 'mine' | 'seamine' | 'drown' | 'steam';
+/** A bullet did it: only then do they say that he was shot. */ export const wasShot = (by: Blow) => by === 'bullet' || by === 'sniper';
+/** What stands on the screen after his death. */ export const deathTitle = (by: Blow) => ({ drown: 'You ran out of breath', seamine: 'You hit a sea mine', steam: 'The steam burned you', mine: 'You stepped on a mine' } as Partial<Record<Blow, string>>)[by] ?? 'You were killed in action';
 /** How he was standing when it ended. */
 export interface Fall { level: MissionId; by: Blow; /** metres to whoever it was */ dist: number; /** it came from behind */ behind: boolean; gun: string; reloading: boolean; speed: number; /** crouching or lying */ low: boolean; /** men fighting him */ foes: number; /** on somebody's vehicle, or driving himself */ riding: boolean; driving: boolean }
 export interface Hint { si: string; en: string }
@@ -8,6 +10,9 @@ const H = (si: string, en: string): Hint => ({ si, en });
 export function deathHint(f: Fall): Hint {
   if (f.by === 'sniper') return H('එයාගේ කාචය දිලිසෙද්දී බිත්තියක් පිටිපස්සට යන්න. එයා වෙඩි තිබ්බ ගමන් දුවන්න.', 'Get behind a wall when his lens flashes. Run as soon as he has fired.');
   if (f.by === 'mine') return H('Beep එක වේගවත් වෙද්දී හෙමින් යන්න. හාරපු පස්, වයර් උඩින් යන්න එපා. ළඟට ගිහින් Ctrl ඔබලා දිගා වෙලා E අල්ලගෙන ඉන්න.', 'Go slowly when the detector gets faster, and keep off the dug-up earth and the wires. Close to a mine, lie down with Ctrl and hold E.');
+  if (f.by === 'seamine') return H('මුහුදු බෝම්බවලින් මීටර් දෙකක්වත් ඈත් වෙලා පීනන්න. වේගෙන් යන්න එපා, ඉස්සරහ හොඳට බලන්න.', 'Keep at least two metres away from the sea mines. Do not rush; look ahead.');
+  if (f.by === 'drown') return H('හුස්ම ඉවර වෙන්න කලින් Space ඔබලා උඩට එන්න. Shift එකෙන් පීනද්දී හුස්ම ඉක්මනට ඉවර වෙනවා.', 'Come up with Space before your breath runs out. Swimming fast with Shift uses it up sooner.');
+  if (f.by === 'steam') return H('හුමාලය නවතිනකම් ඉඳලා එතනින් යන්න.', 'Wait until the steam stops, then go past it.');
   if (f.by === 'fall') return H('පාලමේ දාරෙන් ඈත් වෙලා ඉන්න.', 'Keep away from the edge.');
   if (f.by === 'fist') return H('එයා අත උස්සද්දිම දකුණු mouse button එකෙන් අත් දෙක ඉස්සරහට ගන්න. අත් දෙකම ඉස්සුවොත් S එකෙන් පස්සට යන්න.', 'Guard with the right button as he swings. When he lifts both arms, step back with S.');
   if (f.by === 'shove') return H('එයාට ළං වෙන්න දෙන්න එපා. දුරින් ඉඳන් ගහන්න.', 'Do not let him come close. Fight him from a distance.');
@@ -22,6 +27,7 @@ export function deathHint(f: Fall): Hint {
   if (!f.low && f.dist > 22) return H('C ඔබලා පාත් වෙන්න. ඈත ඉඳන් වද්දන්න උන්ට අමාරු වෙනවා.', 'Crouch with C. From far away they find it harder to hit you.');
   if (f.foes > 3) return H('එකපාර හැමෝටම පේන්න ඉන්න එපා. එක පැත්තකින් එක්කෙනා ගානේ ඉවර කරන්න.', 'Do not let all of them see you at once. Take them from one side, one by one.');
   return H('Cover එකක් පිටිපස්සේ ඉන්න. තිරය රතු වෙද්දී ටිකක් හැංගිලා health එන්න දෙන්න.', 'Stay behind cover. When the screen turns red, hide for a moment and recover.'); }
+/** Mission 4: seen in the water, and the engine room full of water. */ export const SEEN4 = H('ලයිට් එක ළඟට එද්දී C ඔබලා ගොඩක් යටට යන්න. ලයිට් එකයි බෝට්ටුවයි ඈත් වුණාම විතරක් හුස්ම ගන්න උඩට එන්න.', 'When the light comes near, dive deep with C. Come up for air only when the light and the boat are far away.'); export const FLOODED = H('වතුර යට ඉද්දීත් valve වහන්න පුළුවන්. ඊට පස්සේ marker එක තියෙන දොරට කෙළින්ම පීනන්න.', 'You can close the valves under water too. Then swim straight to the hatch with the marker.');
 /** Mission 2: the captain alone in the street, and the yard with the generator. */
 export const ALONE = H('ලලිත් සර්ට ළඟම ඉන්න එකාට මුලින්ම ගහන්න. Wheel එකෙන් zoom අඩු කළාම මුළු තැනම පේනවා.', 'Shoot first at the man nearest to the captain. Turn the wheel to zoom out and see the whole square.'), YARD = H('Glock 19 එක විතරක් පාවිච්චි කරන්න. එකෙක් තනි වෙනකම් ඉන්න.', 'Use only the Glock 19, and wait until a guard is alone.');
 /** Mission 3: Rider 04 was found in his hiding place. */ export const HIDING = H('කවුරුහරි ගෙදරට එද්දී එයා රයිඩර් 04ට ළං වෙන්න කලින් Glock 19 එකෙන් වෙඩි තියන්න.', 'When somebody comes to the house, stop him with the Glock 19 before he gets near Rider 04.');

@@ -4,6 +4,14 @@ export const SEA_BED = -8, HOLD_Y = 0.5, MAIN_Y = 4, FORE_Y = 5.6, BOAT_Y = 7, T
 export const BOW = -54, STERN = 66;
 /** Half the width of the deck at z. */ export const halfWidth = (z: number) => z < BOW || z > STERN ? -1 : z < -34 ? 11 * Math.sqrt(Math.max(0, 1 - ((-34 - z) / 20) ** 2)) : z > 58 ? 11 - (z - 58) * 0.35 : 11;
 /** The ship's side as drawn, a little outside the deck. */ export const hullWidth = (z: number) => z < -56.5 || z > 66.5 ? 0 : z < -34 ? 11.3 * Math.sqrt(Math.max(0, 1 - ((-34 - z) / 22.5) ** 2)) : z > 58 ? 11.3 - (z - 58) * 0.35 : 11.3;
+/** Part of the full width at height y: the bow is narrower below. */ export const narrowAt = (z: number, y: number) => 1 - (z < -34 ? (1 - Math.min(1, Math.max(0, (y + 0.4) / 5))) * Math.min(1, (-34 - z) / 16) * 0.38 : 0);
+/** The flat bottom of the ship. */ export const KEEL = -4.5;
+/** Half the width of the hull at z and y, 0 outside it: for a swimmer. */ export const hullAt = (z: number, y: number) => (y < KEEL ? 0 : hullWidth(z) * narrowAt(z, y) * (y < -3 ? 0.78 + (0.22 * (y - KEEL)) / (-3 - KEEL) : 1));
+/** The anchor chain on the left side of the bow: where it hangs, and the place on deck above it. */ export const CHAIN = { x: -9.05, z: -49, top: 5.25, deck: [-6.1, -48] as V2 };
+/** A flooded passage under the right side of the deck, from a hatch in the engine room to a lid on deck. Boxes of free space: x, y and z from-to. */
+export const PASSAGE: [number, number, number, number, number, number][] = [[6, 7.75, 0.95, 2.25, 60, 61], [7.4, 9.8, 0.2, 2.7, 56.1, 61.6], [7.4, 9.8, 0.2, 1.35, 55.8, 56.1], [7.4, 9.8, 0.2, 2.7, 51, 55.8], [7.4, 8.6, 0.2, 2.7, 50.7, 51], [7.4, 9.8, 0.2, 2.7, 45, 50.7], [8.4, 9.8, 2.7, 4, 45, 46.3]];
+export const EXIT = { trunk: [9.1, 45.65] as V2, deck: [9.1, 47.2] as V2, top: 3.25 };
+/** The opening in the deck above that shaft, below its lid. */ export const HATCH = { x0: 8.45, x1: 9.75, z0: 45.05, z1: 46.25 } as const;
 /** Stairs: x from-to, z from-to, height at the first and the second z. */ export interface Stair { x0: number; x1: number; z0: number; z1: number; y0: number; y1: number }
 export const STAIRS = { hold: { x0: -5, x1: -2, z0: -17, z1: -12, y0: MAIN_Y, y1: HOLD_Y }, up: { x0: 2, x1: 5, z0: 6, z1: 11, y0: HOLD_Y, y1: MAIN_Y }, boat: { x0: 2, x1: 5, z0: 20, z1: 24, y0: MAIN_Y, y1: BOAT_Y }, top: { x0: -3, x1: 0, z0: 40, z1: 44, y0: TOP_Y, y1: BOAT_Y }, engine: { x0: -5, x1: -2, z0: 53, z1: 58, y0: MAIN_Y, y1: HOLD_Y }, foreP: { x0: -7, x1: -4, z0: -38, z1: -35, y0: FORE_Y, y1: MAIN_Y }, foreS: { x0: 4, x1: 7, z0: -38, z1: -35, y0: FORE_Y, y1: MAIN_Y } } as const satisfies Record<string, Stair>;
 const inside = (x: number, z: number, a: number, b: number, c: number, d: number) => x >= a && x <= b && z >= c && z <= d;

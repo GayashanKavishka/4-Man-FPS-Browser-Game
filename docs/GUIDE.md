@@ -159,16 +159,19 @@ A ship in the middle of the sea supplies the enemy with weapons. All four men cr
 
 1. **Across the sea**: a scene in the boat. Lalith explains the job, until Hakka sees enemy boats ahead.
 2. **Boat fight**: you are on the machine gun in the bow while Lalith steers. Five boats come in three groups: two, two, and a gunboat with rockets. Shoot the men or the engine, shoot rockets out of the air, duck with C. The gunboat comes last. It is beaten when its health bar is empty; if its whole crew falls first, its fuel catches fire and burns the rest of the bar down. Either way a short scene shows it blow up and sink. Your boat has its own health bar, and the mission fails when it is empty.
-3. **Boarding**: a scene in which the team climbs the ship's ladder.
+3. **The swim**: the boat stops far from the ship and you go on alone, under water, to the anchor chain on the far side of the bow. Space goes up, C down, Shift is faster. Your breath lasts about 25 seconds and returns at the surface. If the searchlight or the patrol boat finds you, the mission fails: at the surface the light needs half a second, and it still reaches nearly three metres down. Dive below it or swim round it. Do not touch the sea mines, and pass below the ship.
+4. **Silent deck**: climb the chain and deal with four guards using the silenced Glock 19, then signal to the boat at the ladder. If nobody raised the alarm, fewer men wait on the main deck.
+5. **Boarding**: a scene in which the other three climb the ship's ladder.
    You carry **three grenades** for the whole ship (T). One can hit several men standing together: it reaches 8 metres, and crates and walls stop nearly half of it. It also hurts you if you stand too close.
-4. **Main deck**, then the **hold** below it, where you set the first charge beside the weapons.
-5. **After deck**, with men firing from the higher decks, then the **engine room**, for the second charge.
-6. **Bridge**, on the top deck, for the third charge. Hold E to set a charge once the enemies around it are down.
-7. **Escape**: the charges go off 90 seconds after the third is set. Go back along the ship, past the last enemies, and hold E at the gate in the rail to climb down to the boat, or simply jump over the side beside it.
-8. **Withdrawal**: a scene in which the ship explodes, burns and sinks behind you, until Galta sees boats ahead.
-9. **Surrounded**: eight small boats attack from every side. When half of them are gone, or after 75 seconds, a helicopter joins them.
-10. **Helicopter**: a boss fight with its own health bar. You shoot at the helicopter while the others take the boats, whose bullets now hurt you and your boat much less. Its engine, under the rotor, takes double damage. Duck from its rockets or shoot them down.
-11. **The end**: when a quarter of its health is left, a scene shows how the team loses the boat. Only Lalith comes up again, and the enemy leader opens the helicopter's door. The mission counts as passed, and the story is "to be continued".
+6. **Main deck**, then the **hold** below it, where you set the first charge beside the weapons.
+7. **After deck**, with men firing from the higher decks, then the **engine room**, for the second charge.
+8. **Flooded engine room**: a shot bursts the pipes and the door falls shut. Hold E to close the three valves, pass the steam jets while they are off, and dive for a valve that is already under water. Then the light fails and the water rises fast: open the hatch below the surface and swim through the passage to the lid on deck, where Captain Lalith pulls you out.
+9. **Bridge**, on the top deck, for the third charge. Hold E to set a charge once the enemies around it are down.
+10. **Escape**: the charges go off 90 seconds after the third is set. Go back along the ship, past the last enemies, and hold E at the gate in the rail to climb down to the boat, or simply jump over the side beside it.
+11. **Withdrawal**: a scene in which the ship explodes, burns and sinks behind you, until Galta sees boats ahead.
+12. **Surrounded**: eight small boats attack from every side. When half of them are gone, or after 75 seconds, a helicopter joins them.
+13. **Helicopter**: a boss fight with its own health bar. You shoot at the helicopter while the others take the boats, whose bullets now hurt you and your boat much less. Its engine, under the rotor, takes double damage. Duck from its rockets or shoot them down.
+14. **The end**: when a quarter of its health is left, a scene shows how the team loses the boat. Only Lalith comes up again, and the enemy leader opens the helicopter's door. The mission counts as passed, and the story is "to be continued".
 
 Every playable part is a checkpoint, and Space skips the scenes. When you start a new part with little ammunition, your team hands you magazines. If you fall overboard, you climb back up at the checkpoint with less health.
 
@@ -176,6 +179,10 @@ Every playable part is a checkpoint, and Space skips the scenes. When you start 
 |---|---|
 | Order of the stages, seconds until the explosion (`FUSE`) | [src/mission/stages4.ts](../src/mission/stages4.ts) |
 | Scenes, enemy positions (`MEN`), charges | [src/mission/Mission4.ts](../src/mission/Mission4.ts) |
+| Swimming and breath (`DIVE`) | [src/player/Diver.ts](../src/player/Diver.ts) |
+| The swim: searchlight, patrol boat, sea mines (`SWIM`, `SEA_MINES`) | [src/mission/Swim.ts](../src/mission/Swim.ts) |
+| Flooded engine room: valves, steam, how fast the water rises (`VALVES`, `JETS`, `RISE`) | [src/mission/Flood.ts](../src/mission/Flood.ts) |
+| Lalith pulls him out of the water: times and movements (`PULL`) | [src/mission/PullUp.ts](../src/mission/PullUp.ts) |
 | Boat fights and their difficulty numbers (`FIGHT`, `SWARM`) | [src/mission/SeaFight.ts](../src/mission/SeaFight.ts) |
 | Helicopter (`RAID`) and the enemy leader in it | [src/mission/Raider.ts](../src/mission/Raider.ts) |
 | Face and clothes of the enemy leader (`Villain`); his name in subtitles is in `RANKED` | [src/characters/looks.ts](../src/characters/looks.ts), [src/characters/roster.ts](../src/characters/roster.ts) |
