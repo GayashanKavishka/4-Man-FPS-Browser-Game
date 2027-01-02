@@ -122,12 +122,14 @@ Operation Rana. Saradiyal joins the SF Riders: four different motorcycles, each 
 
 1. **Assignment** and **convoy**: two scenes, at the base and on the road.
 2. **Patrol**: look around and shoot from the back seat. C ducks behind the rider.
-3. **Enemy camp**: tents, a watchtower, a fuel store and an ammunition store around the road. The four machines swing across the road and everyone gets off and fights from behind them. When the enemies are down, blow up both stores: shoot them from a distance, or stand beside them and hold E, then get away within five seconds. The tents burn with them. If you do nothing for about 40 seconds, the riders shoot at the stores themselves. Then press F at your motorcycle to get back on. You ride on with enemy bikes behind you.
-4. **Ambush**: a scene in which three motorcycles are lost, one to a rocket, one to a burst tyre and one to a felled palm. Rider 4 is hit. Then you hold off the attack from behind the last machine.
-5. **Last ride**: you change seats and drive about 500 m through a stream, round logs and rocks and up the mountain road, with enemies beside and behind you.
-6. **Extraction**: the helicopter covers the climb, lands in the clearing and takes both men aboard.
+3. **Mined road**: the convoy stops and hides in the undergrowth, and you walk ahead alone to clear six mines. The detector beeps faster as you come near. Look for dug-up earth and trip wires, lie down beside the mine with Ctrl and hold E for three seconds. Stepping on a mine or a wire kills you; shooting one sets it off and brings the patrol. After the third mine four men come along the road: lie down in the bushes until they have gone, or fight them with the riders' help.
+4. **Enemy camp**: tents, a watchtower, a fuel store and an ammunition store around the road. The four machines swing across the road and everyone gets off and fights from behind them. When the enemies are down, blow up both stores: shoot them from a distance, or stand beside them and hold E, then get away within five seconds. The tents burn with them. If you do nothing for about 40 seconds, the riders shoot at the stores themselves. Then press F at your motorcycle to get back on. You ride on with enemy bikes behind you.
+5. **Ambush**: a scene in which three motorcycles are lost, one to a rocket, one to a burst tyre and one to a felled palm. Rider 4 is hit. Then you hold off the attack from behind the last machine.
+6. **Last ride**: you change seats and drive through a stream, round logs and rocks, with enemies beside and behind you, until the engine overheats.
+7. **The old house**: you hide Rider 4 in a ruin beside the road and bandage him (hold E). Six men search the area in four parties, and one of them comes into the house. Stay hidden or stop them quietly with the Glock 19. If they notice you, the rest come at once with two more. The mission fails if a man stands within about 4 m of Rider 4, with nothing between them, for two and a half seconds. When they are gone, hold E at the motorcycle and ride on up the mountain road.
+8. **Extraction**: the helicopter covers the climb, lands in the clearing and takes both men aboard.
 
-7. **The sky fight**: on the way home you kneel at the machine gun in the helicopter's left door. A gunship attacks with guns and missiles, then a truck with twin anti-aircraft guns opens fire from a clearing. When both are destroyed, a bigger armoured gunship arrives: its engine, under the rotor, is the weak point, and below half strength it fires missiles in pairs. When it is beaten, a scene shows it crash in the clearing and the helicopter race for the camp.
+9. **The sky fight**: on the way home you kneel at the machine gun in the helicopter's left door. A gunship attacks with guns and missiles, then a truck with twin anti-aircraft guns opens fire from a clearing. When both are destroyed, a bigger armoured gunship arrives: its engine, under the rotor, is the weak point, and below half strength it fires missiles in pairs. When it is beaten, a scene shows it crash in the clearing and the helicopter race for the camp.
 
 In the sky fight, hold the fire button, aim with the right button, change the belt with R (it also changes by itself when empty) and drop flares with F. Missiles can be shot down too. The helicopter has its own health bar, and the mission fails when it is empty. Each enemy destroyed repairs some of the damage. If you lose to the armoured gunship, you start again from its arrival.
 
@@ -138,6 +140,8 @@ Every playable part is a checkpoint, and Space skips the scenes. Nobody on the t
 | Order of the stages | [src/mission/stages3.ts](../src/mission/stages3.ts) |
 | Scenes, enemies, camera shots | [src/mission/Mission3.ts](../src/mission/Mission3.ts) |
 | Taking cover behind the motorcycles | [src/mission/Cover.ts](../src/mission/Cover.ts) |
+| Mines, detector, disarming | [src/mission/Mines.ts](../src/mission/Mines.ts) |
+| Hiding Rider 4, the searchers and their ways | [src/mission/Shelter.ts](../src/mission/Shelter.ts) |
 | Formation, crews, chase camera | [src/mission/Riders.ts](../src/mission/Riders.ts) |
 | Motorcycle physics | [src/player/BikeDrive.ts](../src/player/BikeDrive.ts) |
 | The four motorcycles | [src/world/warbikes.ts](../src/world/warbikes.ts) |
